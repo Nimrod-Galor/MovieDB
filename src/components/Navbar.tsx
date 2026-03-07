@@ -2,7 +2,7 @@ import "../styles/Navbar.css"
 
 function Navbar() {
   return (
-    <nav className="navbar">
+    <nav className="navbar wrapper">
         <h1 className="nav-logo">Movie DB</h1>
 
         <ul className="nav-links">

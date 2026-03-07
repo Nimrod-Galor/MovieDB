@@ -1,6 +1,8 @@
 nav.navbar{
     display: flex;
     justify-content: space-evenly;
+    border-radius: 10px 10px 0 0;
+    background-color: #ededed;
 
     h1.nav-logo{
         margin: 0;
@@ -11,14 +13,19 @@ nav.navbar{
         display: flex;
         gap: 1em;
         margin: 0;
-        align-items: end;
+        align-items: anchor-center;
 
         .active{
-            border-bottom: 2px solid #646cff;
+            border-bottom: 2px solid #000;
         }
         
-        li:hover{
-            border-bottom: 2px solid #646aff;
+        li{
+            a{
+                color: #000;
+            }
+            &:hover{
+                border-bottom: 2px solid #000;
+            }
         }
     }
 }
