@@ -1,9 +1,29 @@
-import React from 'react'
+import "../styles/Favorites.css";
+import { useFavoritesContext } from "../contexts/FavoritesContext";
+import MovieList from "../components/MovieList";
 
 function FavoritesPage() {
+  const context = useFavoritesContext();
+  if (!context) {
+    return <div className="error-message">Favorites context not available</div>
+  }
+  const { favorites } = context;
+
+  if (favorites.length > 0) {
+    return (
+      <div className="wrapper">
+        <h2 className="favorites-title">Your Favorites</h2>
+          <MovieList movies={favorites} />
+      </div>
+    );
+  }
+
   return (
-    <div>FavoritesPage</div>
-  )
+    <div className="favorites-empty">
+      <h2 className="favorites-title">No Favorite Movies Yet</h2>
+      <p>Start adding movies to your favorites and they will appear here!</p>
+    </div>
+  );
 }
 
-export default FavoritesPage
+export default FavoritesPage;
