@@ -1,0 +1,27 @@
+.genre-filter{
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    justify-content: space-around;
+
+    .genre-filter-item{
+        padding: 5px 20px;
+        border-radius: 10px;
+        background-color: #eee;
+        cursor: pointer;
+        transition: background-color 0.3s;
+        color: #000;
+
+        &.active{
+            background-color: #007bff;
+            color: white;
+            
+        }
+
+        &:hover{
+            background-color: #ddd;
+            color: #000;
+        }
+    }
+}
+

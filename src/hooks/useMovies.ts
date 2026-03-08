@@ -80,23 +80,34 @@ function useMovies() {
     }, []);
     
     useEffect(() => {
+        // when the user switches lists we no longer care about any genre filtering,
+        // so clear the selected genres unless we're switching *to* the genre list.
+        if (selectedList !== 'genre') {
+            setSelectedGenres([]);
+        }
+
         setPage(1);
         setMovies([]);
         loadSelectedMovies(1);
     }, [selectedList])
 
     useEffect(() => {
-        if(selectedGenres.length === 0){
-            // render default list
-            setSelectedList('popular')
-        }else{
-            if(selectedList === 'genre'){
-                // render selected genres list
-                    setPage(1)
-                    setMovies([])
-                    loadSelectedMovies(1)
-            }else{
-                // render selected genres list
+        if (selectedGenres.length === 0) {
+            // only switch back to the default list if we were *already*
+            // showing a genre-based list – otherwise a user selecting a
+            // different tab would clear the genres and trigger this effect,
+            // which is exactly the problem you noticed.
+            if (selectedList === 'genre') {
+                setSelectedList('popular');
+            }
+        } else {
+            if (selectedList === 'genre') {
+                // refresh the genre list whenever the selected genres change
+                setPage(1);
+                setMovies([]);
+                loadSelectedMovies(1);
+            } else {
+                // first genre was picked; switch into "genre" mode
                 setSelectedList('genre');
             }
         }

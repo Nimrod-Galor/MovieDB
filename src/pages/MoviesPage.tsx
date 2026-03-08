@@ -1,6 +1,8 @@
 
+import GenreFilter from "../components/GenreFilter";
 import ListsTabs from "../components/ListsTabs";
 import MovieList from "../components/MovieList";
+import MovieSearch from "../components/MovieSearch";
 
 import { useMovieContext } from "../contexts/MovieContext";
 
@@ -16,6 +18,10 @@ function MoviesPage() {
   return (
     <div className='wrapper'>
       {error && <div className="error-message">{error.message}</div>}
+
+      <MovieSearch />
+
+      <GenreFilter />
 
       <ListsTabs />
 
