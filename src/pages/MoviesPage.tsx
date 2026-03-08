@@ -1,7 +1,10 @@
+
+import ListsTabs from "../components/ListsTabs";
 import MovieList from "../components/MovieList";
+
 import { useMovieContext } from "../contexts/MovieContext";
 
-import "../styles/Movies.css"
+
 
 function MoviesPage() {
   const context = useMovieContext();
@@ -11,8 +14,10 @@ function MoviesPage() {
   const { movies, error, loading } = context;
 
   return (
-    <div className='movies wrapper'>
+    <div className='wrapper'>
       {error && <div className="error-message">{error.message}</div>}
+
+      <ListsTabs />
 
       {loading && movies.length === 0 ? (
         <div className="loading">Loading...</div>

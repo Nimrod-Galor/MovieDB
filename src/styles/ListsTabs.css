@@ -1,0 +1,23 @@
+.lists-tabs{
+    display: flex;
+
+    .tab{
+        border: 2px solid #000;
+        border-bottom: none;
+        border-radius: 15px 15px 0 0;
+        padding: 10px;
+        background-color: gray;
+        cursor: pointer;
+        box-shadow: 0 -2px 5px #000;
+
+        &.active {
+            background-color: #fff;
+            cursor: default;
+            box-shadow: 0 -5px 4px #000;
+            z-index: 1;
+            border-bottom: #fff;
+            top: 2px;
+            position: relative;
+        }
+    }
+}
