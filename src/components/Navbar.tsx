@@ -1,3 +1,5 @@
+import { NavLink } from "react-router-dom";
+
 import "../styles/Navbar.css"
 
 function Navbar() {
@@ -6,10 +8,10 @@ function Navbar() {
         <h1 className="nav-logo">Movie DB</h1>
 
         <ul className="nav-links">
-            <li className="active"><a href="/">Movies</a></li>
-            <li><a href="/tv-shows">TV Shows</a></li>
-            <li><a href="/actors">Actors</a></li>
-            <li><a href="/favorites">Favorites</a></li>
+            <li><NavLink to="/">Movies</NavLink></li>
+            <li><NavLink to="/tv-shows">TV Shows</NavLink></li>
+            <li><NavLink to="/actors">Actors</NavLink></li>
+            <li><NavLink to="/favorites">Favorites</NavLink></li>
         </ul>
     </nav>
   )
