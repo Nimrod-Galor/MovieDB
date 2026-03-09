@@ -1,17 +1,17 @@
 import { useEffect, useRef } from "react";
 import { useMovieContext } from "../contexts/MovieContext";
-import MovieCard from "../components/MovieCard";
+import MovieCard from "./MovieCard";
 
 import "../styles/MovieGrid.css"
 
 import type { Movie } from "../types/movie";
 
-interface MovieListProps {
+interface TitleListProps {
     movies: Movie[];
     autoLoad?: boolean;
 }
 
-function MovieList({movies, autoLoad = false}: MovieListProps) {
+export default function TitleList({movies, autoLoad = false}: TitleListProps) {
     const context = useMovieContext();
     if (!context) {
         return <div className="error-message">Movie context not available</div>
@@ -42,5 +42,3 @@ function MovieList({movies, autoLoad = false}: MovieListProps) {
         </div>
     )
 }
-
-export default MovieList

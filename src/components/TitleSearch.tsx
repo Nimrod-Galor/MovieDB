@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { useMovieContext } from "../contexts/MovieContext";
 
-import "../styles/MovieSearch.css"
+import "../styles/TitleSearch.css"
 
-export default function MovieSearch() {
+export default function TitleSearch() {
     const [searchQuery, setSearchQuery] = useState("");
   
     const context = useMovieContext();
@@ -34,6 +34,8 @@ export default function MovieSearch() {
   return (
     <form onSubmit={handleSearch} className="search-form">
       <input type="text"
+        id="movie-search-input"
+        name="movie-search-input"
         placeholder="Search for movies..."
         className="search-input"
         value={searchQuery}

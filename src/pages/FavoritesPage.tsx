@@ -1,6 +1,6 @@
 import "../styles/Favorites.css";
 import { useFavoritesContext } from "../contexts/FavoritesContext";
-import MovieList from "../components/MovieList";
+import MovieList from "../components/TitleList";
 
 function FavoritesPage() {
   const context = useFavoritesContext();

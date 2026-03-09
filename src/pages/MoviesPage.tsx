@@ -1,37 +1,14 @@
 
-import GenreFilter from "../components/GenreFilter";
-import ListsTabs from "../components/ListsTabs";
-import MovieList from "../components/MovieList";
-import MovieSearch from "../components/MovieSearch";
+import { MovieProvider } from "../contexts/MovieContext";
 
-import { useMovieContext } from "../contexts/MovieContext";
+import MoviePageContent from "../components/MoviesPageContent";
 
 
-
-function MoviesPage() {
-  const context = useMovieContext();
-  if(!context) {
-    return <div className="error-message">Movie context not available</div>
-  }
-  const { movies, error, loading } = context;
-
+// keep MovieProvider at the top level so that any hook usage occurs inside it
+export default function MoviesPage() {
   return (
-    <div className='wrapper'>
-      {error && <div className="error-message">{error.message}</div>}
-
-      <MovieSearch />
-
-      <GenreFilter />
-
-      <ListsTabs />
-
-      {loading && movies.length === 0 ? (
-        <div className="loading">Loading...</div>
-      ) : (
-        <MovieList movies={movies} autoLoad={true} />
-      )}
-    </div>
+    <MovieProvider>
+      <MoviePageContent  />
+    </MovieProvider>
   )
 }
-
-export default MoviesPage
