@@ -36,6 +36,9 @@ export default function TitleList({titles, autoLoad = false, loadMore, hasMore, 
             {titles && titles.map((title) => (
                 <MovieCard title={title} key={title.id} />
             ))}
+
+            {loading && <div className="loading">Loading...</div>}
+            
             <div ref={sentinelRef} style={{ height: 1 }} />
         </div>
     )

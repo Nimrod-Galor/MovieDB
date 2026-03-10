@@ -8,6 +8,9 @@ interface TitleSearchProps {
 }
 
 export default function TitleSearch({ loading, setSelectedList }: TitleSearchProps) {
+
+console.log("TitleSearch rendered")
+
     const [searchQuery, setSearchQuery] = useState("");
   
     const handleSearch = async (e: React.SubmitEvent<HTMLFormElement>) => {
