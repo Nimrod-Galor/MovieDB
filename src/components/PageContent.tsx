@@ -17,9 +17,19 @@ interface PageContentProps {
     setSelectedGenres: (genres: number[] | ((prev: number[]) => number[])) => void;
 }
 
-
-// separated inner component to consume the context safely
-export default function PageContent({ titles, tabs, loadMore, hasMore, loading, selectedList, setSelectedList, genres, selectedGenres, setSelectedGenres }: PageContentProps) {
+export default function PageContent({ 
+    titles, 
+    tabs, 
+    loadMore, 
+    hasMore, 
+    loading, 
+    selectedList, 
+    setSelectedList, 
+    genres, 
+    selectedGenres, 
+    setSelectedGenres 
+  }: PageContentProps)
+  {
 
   return (
     <>

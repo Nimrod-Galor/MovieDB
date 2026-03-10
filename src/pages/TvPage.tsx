@@ -1,14 +1,27 @@
+import useTv from "../hooks/useTv"
+import PageContent from "../components/PageContent";
 
-import { TvProvider } from "../contexts/TvContext";
-
-import TvPageContent from "../components/TvPageContent";
-
-
-// keep TvProvider at the top level so that any hook usage occurs inside it
 export default function TvPage() {
+  const { error, loading, titles, loadMore, hasMore, selectedList, setSelectedList, genres, selectedGenres, setSelectedGenres } = useTv();
   return (
-    <TvProvider>
-      <TvPageContent />
-    </TvProvider>
+    <div className="wrapper">
+          {error && <div className="error-message">{error.message}</div>}
+      
+          {loading ? (
+            <div className="loading">Loading...</div>
+          ) : (
+              <PageContent 
+                titles={titles} 
+                tabs={{airingToday: "Airing Today", popular: "Popular", topRated: "Top Rated", onTheAir: "On The Air"}} 
+                loadMore={loadMore} 
+                hasMore={hasMore} 
+                loading={loading} 
+                selectedList={selectedList} 
+                setSelectedList={setSelectedList} 
+                genres={genres} 
+                selectedGenres={selectedGenres} 
+                setSelectedGenres={setSelectedGenres} />
+          )}
+        </div>
   )
 }

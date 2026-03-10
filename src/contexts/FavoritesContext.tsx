@@ -1,19 +1,19 @@
 import {createContext, useState, useContext, useEffect} from "react"
 import type { ReactNode } from "react"
-import type { Movie } from "../types/movie"
+import type { Title } from "../types/movie"
 
 interface FavoritesContextType {
-    favorites: Movie[]
-    addToFavorites: (movie: Movie) => void
-    removeFromFavorites: (movieId: number) => void
-    isFavorite: (movieId: number) => boolean
+    favorites: Title[]
+    addToFavorites: (title: Title) => void
+    removeFromFavorites: (titleId: number) => void
+    isFavorite: (titleId: number) => boolean
 }
 
 const FavoritesContext = createContext<FavoritesContextType | undefined>(undefined)
 
 export const useFavoritesContext = () => useContext(FavoritesContext)
 
-function initFavorites(): Movie[] {
+function initFavorites(): Title[] {
     const storedFavs = localStorage.getItem("favorites")
 
     if (storedFavs) {
@@ -29,16 +29,16 @@ export const FavoritesProvider = ({children}: {children: ReactNode}) => {
         localStorage.setItem('favorites', JSON.stringify(favorites))
     }, [favorites])
 
-    const addToFavorites = (movie: Movie) => {
-        setFavorites(prev => [...prev, movie])
+    const addToFavorites = (title: Title) => {
+        setFavorites(prev => [...prev, title])
     }
 
-    const removeFromFavorites = (movieId: number) => {
-        setFavorites(prev => prev.filter(movie => movie.id !== movieId))
+    const removeFromFavorites = (titleId: number) => {
+        setFavorites(prev => prev.filter(title => title.id !== titleId))
     }
 
-    const isFavorite = (movieId: number) => {
-        return favorites.some(movie => movie.id === movieId)
+    const isFavorite = (titleId: number) => {
+        return favorites.some(title => title.id === titleId)
     }
 
     const value = {

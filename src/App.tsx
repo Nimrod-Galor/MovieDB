@@ -2,12 +2,13 @@ import { Routes, Route } from "react-router-dom";
 
 import { FavoritesProvider } from "./contexts/FavoritesContext";
 
+import Navbar from "./components/Navbar"
+
 import MoviesPage from "./pages/MoviesPage"
+import TvPage from "./pages/TvPage";
 import FavoritesPage from "./pages/FavoritesPage"
 
 import Footer from "./components/Footer"
-import Navbar from "./components/Navbar"
-import TvPage from "./pages/TvPage";
 
 function App() {
 
