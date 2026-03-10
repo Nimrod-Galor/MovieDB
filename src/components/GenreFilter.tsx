@@ -1,18 +1,18 @@
-import { useMovieContext } from "../contexts/MovieContext";
 
 import "../styles/GenreFilter.css";
 
-function GenreFilter() {
-    const context = useMovieContext();
-    if (!context) {
-        return null
-    }
-    const { genres, selectedGenres, setSelectedGenres } = context;
+interface GenreFilterProps {
+    genres: Record<number, string>;
+    selectedGenres: number[];
+    setSelectedGenres: (genres: number[] | ((prev: number[]) => number[])) => void;
+}
+
+function GenreFilter({ genres, selectedGenres, setSelectedGenres }: GenreFilterProps) {
 
     const toggleGenreSelect = (genreId: number) => {
-        setSelectedGenres(prev =>
-            prev.includes(genreId)
-                ? prev.filter(id => id !== genreId)
+        setSelectedGenres((prev: number[]) => 
+                prev.includes(genreId)
+                ? prev.filter((id: number) => id !== genreId)
                 : [...prev, genreId]
         );
     }

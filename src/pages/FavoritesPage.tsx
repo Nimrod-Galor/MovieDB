@@ -1,6 +1,6 @@
 import "../styles/Favorites.css";
 import { useFavoritesContext } from "../contexts/FavoritesContext";
-import MovieList from "../components/TitleList";
+import TitleList from "../components/TitleList";
 
 function FavoritesPage() {
   const context = useFavoritesContext();
@@ -13,7 +13,7 @@ function FavoritesPage() {
     return (
       <div className="wrapper">
         <h2 className="favorites-title">Your Favorites</h2>
-          <MovieList movies={favorites} />
+          <TitleList titles={favorites} autoLoad={false} loadMore={() => {}} />
       </div>
     );
   }

@@ -1,17 +1,15 @@
 import { useState } from "react";
-import { useMovieContext } from "../contexts/MovieContext";
 
 import "../styles/TitleSearch.css"
 
-export default function TitleSearch() {
+interface TitleSearchProps {
+    loading: boolean;
+    setSelectedList: (list: string) => void;
+}
+
+export default function TitleSearch({ loading, setSelectedList }: TitleSearchProps) {
     const [searchQuery, setSearchQuery] = useState("");
   
-    const context = useMovieContext();
-    if(!context) {
-        return null
-    }
-    const { loading, setSelectedList } = context;
-
     const handleSearch = async (e: React.SubmitEvent<HTMLFormElement>) => {
         e.preventDefault();
         if(loading){

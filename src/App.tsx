@@ -7,6 +7,7 @@ import FavoritesPage from "./pages/FavoritesPage"
 
 import Footer from "./components/Footer"
 import Navbar from "./components/Navbar"
+import TvPage from "./pages/TvPage";
 
 function App() {
 
@@ -17,6 +18,7 @@ function App() {
         <FavoritesProvider>
           <Routes>
             <Route path="/" element={<MoviesPage />} />
+            <Route path="/tv-shows" element={<TvPage />} />
             <Route path="/favorites" element={<FavoritesPage />} />
           </Routes>
         </FavoritesProvider>

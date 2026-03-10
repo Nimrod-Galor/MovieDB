@@ -2,33 +2,33 @@ import Favorite from './Favorite.tsx'
 import MovieCardGenre from "./MovieCardGenre.tsx";
 import "../styles/MovieCard.css"
 
-import type { Movie } from "../types/movie";
+import type { Title } from "../types/movie";
 
 interface MovieCardProps {
-    movie: Movie;
+    title: Title;
 }
 
-function MovieCard({movie}: MovieCardProps) {
+function MovieCard({title}: MovieCardProps) {
     return <div className="movie-card">
         <div className="movie-poster">
             <img 
-                src={movie.poster_path ? `https://image.tmdb.org/t/p/w500${movie.poster_path}` : './no-image.svg'} 
-                alt={movie.title}
+                src={title.poster_path ? `https://image.tmdb.org/t/p/w500${title.poster_path}` : './no-image.svg'} 
+                alt={title.title}
             />
-            <Favorite movie={movie} />
+            <Favorite movie={title} />
         </div>
         <div className="movie-info">
             <div className="top-line">
-                <h3>{movie.title}</h3>
+                <h3>{title.title}</h3>
                 <div className="vote-average">
-                    {parseFloat(movie.vote_average.toFixed(1) ?? 'N/A')}
+                    {parseFloat(title.vote_average.toFixed(1) ?? 'N/A')}
                     <span>☆</span>
                 </div>
             </div>
-            <p>{movie.release_date?.split("-")[0]}</p>
-            <MovieCardGenre movie={movie} />
+            <p>{title.release_date?.split("-")[0]}</p>
+            <MovieCardGenre movie={title} />
             <div className="overview">
-                {movie.overview}
+                {title.overview}
             </div>
         </div>
     </div>

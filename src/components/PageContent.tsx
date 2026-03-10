@@ -2,25 +2,34 @@ import GenreFilter from "../components/GenreFilter";
 import ListsTabs from "../components/ListsTabs";
 import TitleList from "../components/TitleList";
 import TitleSearch from "../components/TitleSearch";
-import type { Movie } from "../types/movie";
-
+import type { Title } from "../types/movie";
 
 interface PageContentProps {
-    titles: Movie[];
+    titles?: Title[];
+    tabs: Record<string, string>;
+    loadMore: () => void;
+    hasMore: boolean;
+    loading: boolean;
+    selectedList: string;
+    setSelectedList: (list: string) => void;
+    genres: Record<number, string>;
+    selectedGenres: number[];
+    setSelectedGenres: (genres: number[] | ((prev: number[]) => number[])) => void;
 }
 
+
 // separated inner component to consume the context safely
-export default function PageContent({ titles }: PageContentProps) {
+export default function PageContent({ titles, tabs, loadMore, hasMore, loading, selectedList, setSelectedList, genres, selectedGenres, setSelectedGenres }: PageContentProps) {
 
   return (
     <>
-        <TitleSearch />
+        <TitleSearch loading={loading} setSelectedList={setSelectedList} />
 
-        <GenreFilter />
+        <GenreFilter genres={genres} selectedGenres={selectedGenres} setSelectedGenres={setSelectedGenres} />
 
-        <ListsTabs />
+        <ListsTabs tabs={tabs} selectedList={selectedList} setSelectedList={setSelectedList} />
 
-        <TitleList movies={titles} autoLoad={true} />
+        <TitleList autoLoad={true} titles={titles} loadMore={loadMore} hasMore={hasMore} loading={loading} />
     </>
     
   );

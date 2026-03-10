@@ -1,22 +1,20 @@
 import { useEffect, useRef } from "react";
-import { useMovieContext } from "../contexts/MovieContext";
 import MovieCard from "./MovieCard";
 
 import "../styles/MovieGrid.css"
 
-import type { Movie } from "../types/movie";
+import type { Title } from "../types/movie";
 
 interface TitleListProps {
-    movies: Movie[];
+    titles?: Title[];
     autoLoad?: boolean;
+    loadMore: () => void;
+    hasMore?: boolean;
+    loading?: boolean;
 }
 
-export default function TitleList({movies, autoLoad = false}: TitleListProps) {
-    const context = useMovieContext();
-    if (!context) {
-        return <div className="error-message">Movie context not available</div>
-    }
-    const { loadMore, hasMore, loading } = context;
+export default function TitleList({titles, autoLoad = false, loadMore, hasMore, loading}: TitleListProps) {
+    
     const sentinelRef = useRef(null);
 
     useEffect(() => {
@@ -35,8 +33,8 @@ export default function TitleList({movies, autoLoad = false}: TitleListProps) {
 
     return (
         <div className="movies-grid">
-            {movies && movies.map((movie) => (
-                <MovieCard movie={movie} key={movie.id} />
+            {titles && titles.map((title) => (
+                <MovieCard title={title} key={title.id} />
             ))}
             <div ref={sentinelRef} style={{ height: 1 }} />
         </div>

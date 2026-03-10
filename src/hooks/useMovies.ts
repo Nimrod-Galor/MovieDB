@@ -1,14 +1,14 @@
 import {useState, useEffect, useCallback} from "react"
-import { getGenre, searchMovies, getNowPlaying, getPopularMovies, getUpcoming, getTopRated, moviesByGenre } from "../services/api";
+import { getGenre, searchMovies, getNowPlaying, getPopularMovies, getUpcoming, getTopRated, moviesByGenre } from "../services/movies-api";
 
-import type { Movie } from "../types/movie";
+import type { Title } from "../types/movie";
 
 function useMovies() {
     const [genres, setGenres] = useState<Record<number, string>>({});
-    const [movies, setMovies] = useState<Movie[]>([]);
+    const [titles, setTitles] = useState<Title[]>([]);
     const [error, setError] = useState<Error | null>(null);
     const [loading, setLoading] = useState(true);
-    const [page, setPage] = useState(1);
+    const [, setPage] = useState(1);
     const [hasMore, setHasMore] = useState(true);
     const [selectedList, setSelectedList] = useState('popular')
     const [selectedGenres, setSelectedGenres] = useState<number[]>([])
@@ -49,13 +49,13 @@ function useMovies() {
                     newMovies = await searchMovies(pageNum, selectedList);
                 break;
             }
-            setMovies(prev => {
+            setTitles(prev => {
                 if (pageNum === 1) {
                     return newMovies;
                 }
                 // Filter out duplicate movie IDs when appending new movies
-                const existingIds = new Set(prev.map((m: Movie) => m.id));
-                const uniqueNewMovies = newMovies.filter((m: Movie) => !existingIds.has(m.id));
+                const existingIds = new Set(prev.map((m: Title) => m.id));
+                const uniqueNewMovies = newMovies.filter((m: Title) => !existingIds.has(m.id));
                 return [...prev, ...uniqueNewMovies];
             });
             setHasMore(newMovies.length > 0);
@@ -87,7 +87,7 @@ function useMovies() {
         }
 
         setPage(1);
-        setMovies([]);
+        setTitles([]);
         loadSelectedMovies(1);
     }, [selectedList])
 
@@ -104,7 +104,7 @@ function useMovies() {
             if (selectedList === 'genre') {
                 // refresh the genre list whenever the selected genres change
                 setPage(1);
-                setMovies([]);
+                setTitles([]);
                 loadSelectedMovies(1);
             } else {
                 // first genre was picked; switch into "genre" mode
@@ -115,7 +115,7 @@ function useMovies() {
 
     return {
         genres,
-        movies,
+        titles,
         error,
         loading,
         hasMore,

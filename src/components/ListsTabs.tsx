@@ -1,30 +1,27 @@
-import { useMovieContext } from "../contexts/MovieContext";
+
 
 import '../styles/ListsTabs.css'
 
+interface ListsTabsProps {
+    tabs: Record<string, string>;
+    selectedList: string;
+    setSelectedList: (list: string) => void;
+}
 
-
-function ListsTabs() {
-    const context = useMovieContext();
-    if(!context) {
-        return null
-    }
-    const { selectedList, setSelectedList } = context;
+function ListsTabs({tabs, selectedList, setSelectedList}: ListsTabsProps) {
 
   return (
     <div className="lists-tabs">
-        <button type="button" className={`tab ${selectedList === 'nowPlaying' ? 'active' : ''}`} onClick={() => setSelectedList('nowPlaying')}>
-            Now Playing
-        </button>
-        <button type="button" className={`tab ${selectedList === 'popular' ? 'active' : ''}`} onClick={() => setSelectedList('popular')}>
-            Popular
-        </button>
-        <button type="button" className={`tab ${selectedList === 'topRated' ? 'active' : ''}`} onClick={() => setSelectedList('topRated')}>
-            Top Rated
-        </button>
-        <button type="button" className={`tab ${selectedList === 'upcoming' ? 'active' : ''}`} onClick={() => setSelectedList('upcoming')}>
-            Upcoming
-        </button>
+        {Object.entries(tabs).map(([key, label]) => (
+            <button
+                key={key}
+                type="button"
+                className={`tab ${selectedList === key ? 'active' : ''}`}
+                onClick={() => setSelectedList(key)}
+            >
+                {label}
+            </button>
+        ))}
     </div>
   )
 }

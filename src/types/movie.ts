@@ -1,4 +1,4 @@
-export interface Movie{
+export interface Title{
     id: number;
     title: string;
     poster_path: string;
