@@ -13,7 +13,7 @@ function FavoritesPage() {
     return (
       <div className="wrapper">
         <h2 className="favorites-title">Your Favorites</h2>
-          <TitleList titles={favorites} autoLoad={false} loadMore={() => {}} />
+          <TitleList titles={favorites} autoLoad={false} loadMore={() => {}} genres={[]} />
       </div>
     );
   }

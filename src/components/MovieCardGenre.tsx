@@ -1,14 +1,11 @@
-import { useMovieContext } from "../contexts/MovieContext";
-
-import type { Movie } from "../types/movie";
+import type { Title } from "../types/movie";
 
 interface MovieCardGenreProps {
-    movie: Movie;
+    movie: Title;
+    genres: Record<number, string>;
 }
 
-function MovieCardGenre({movie}: MovieCardGenreProps) {
-    const context = useMovieContext();
-    const genres = context?.genres || {};
+function MovieCardGenre({movie, genres}: MovieCardGenreProps) {
   return (
     <div className="genre-list">
         {movie.genre_ids.map(genreId => genres[genreId] && <div className="genre-item" key={genreId}>{genres[genreId]}</div>)}

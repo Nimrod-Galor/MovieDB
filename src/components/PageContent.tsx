@@ -27,7 +27,7 @@ export default function PageContent({
     setSelectedList, 
     genres, 
     selectedGenres, 
-    setSelectedGenres 
+    setSelectedGenres,
   }: PageContentProps)
   {
 
@@ -39,7 +39,7 @@ export default function PageContent({
 
         <ListsTabs tabs={tabs} selectedList={selectedList} setSelectedList={setSelectedList} />
 
-        <TitleList autoLoad={true} titles={titles} loadMore={loadMore} hasMore={hasMore} loading={loading} />
+        <TitleList autoLoad={true} titles={titles} loadMore={loadMore} hasMore={hasMore} loading={loading} genres={genres} />
     </>
     
   );

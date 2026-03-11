@@ -3,13 +3,23 @@ import MovieCardGenre from "./MovieCardGenre.tsx";
 import "../styles/MovieCard.css"
 
 import type { Title } from "../types/movie";
+import { Link } from 'react-router';
+import { useDetailsContext } from '../contexts/DetailsContext.tsx';
 
 interface MovieCardProps {
     title: Title;
+    genres: Record<number, string>;
 }
 
-function MovieCard({title}: MovieCardProps) {
-    return <div className="movie-card">
+function MovieCard({title, genres}: MovieCardProps) {
+    const context = useDetailsContext();
+        if (!context) {
+          return <div className="error-message">Details context not available</div>
+        }
+    const { detailsType } = context;
+
+    return <Link to={`/${detailsType}/${title.id}`}>
+    <div className="movie-card">
         <div className="movie-poster">
             <img 
                 src={title.poster_path ? `https://image.tmdb.org/t/p/w500${title.poster_path}` : './no-image.svg'} 
@@ -26,12 +36,13 @@ function MovieCard({title}: MovieCardProps) {
                 </div>
             </div>
             <p>{title.release_date?.split("-")[0]}</p>
-            <MovieCardGenre movie={title} />
+            <MovieCardGenre movie={title} genres={genres} />
             <div className="overview">
                 {title.overview}
             </div>
         </div>
     </div>
+    </Link>
 }
 
 export default MovieCard

@@ -11,9 +11,10 @@ interface TitleListProps {
     loadMore: () => void;
     hasMore?: boolean;
     loading?: boolean;
+    genres: Record<number, string>;
 }
 
-export default function TitleList({titles, autoLoad = false, loadMore, hasMore, loading}: TitleListProps) {
+export default function TitleList({titles, autoLoad = false, loadMore, hasMore, loading, genres}: TitleListProps) {
     
     const sentinelRef = useRef(null);
 
@@ -34,7 +35,7 @@ export default function TitleList({titles, autoLoad = false, loadMore, hasMore, 
     return (
         <div className="movies-grid">
             {titles && titles.map((title) => (
-                <MovieCard title={title} key={title.id} />
+                <MovieCard title={title} genres={genres} key={title.id} />
             ))}
 
             {loading && <div className="loading">Loading...</div>}

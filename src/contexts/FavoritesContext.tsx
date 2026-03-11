@@ -1,12 +1,13 @@
 import {createContext, useState, useContext, useEffect} from "react"
 import type { ReactNode } from "react"
-import type { Title } from "../types/movie"
+import type { Title, MovieDetails } from "../types/movie"
 
 interface FavoritesContextType {
     favorites: Title[]
     addToFavorites: (title: Title) => void
     removeFromFavorites: (titleId: number) => void
     isFavorite: (titleId: number) => boolean
+    convertDetailsToTitle: (details: MovieDetails) => Title
 }
 
 const FavoritesContext = createContext<FavoritesContextType | undefined>(undefined)
@@ -41,11 +42,24 @@ export const FavoritesProvider = ({children}: {children: ReactNode}) => {
         return favorites.some(title => title.id === titleId)
     }
 
+    const convertDetailsToTitle = (details: MovieDetails): Title => {
+        return {
+            id: details.id,
+            title: details.title,
+            overview: details.overview,
+            release_date: details.release_date,
+            poster_path: details.poster_path,
+            genre_ids: details.genres.map(g => g.id),
+            vote_average: details.vote_average
+        }
+    }
+
     const value = {
         favorites,
         addToFavorites,
         removeFromFavorites,
-        isFavorite
+        isFavorite,
+        convertDetailsToTitle
     }
 
     return <FavoritesContext.Provider value={value}>
