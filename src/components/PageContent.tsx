@@ -2,7 +2,7 @@ import GenreFilter from "../components/GenreFilter";
 import ListsTabs from "../components/ListsTabs";
 import TitleList from "../components/TitleList";
 import TitleSearch from "../components/TitleSearch";
-import type { Title } from "../types/movie";
+import type { Title } from "../types";
 
 interface PageContentProps {
     titles?: Title[];

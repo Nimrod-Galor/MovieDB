@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { getPopularActors } from "../services/actors-api";
 
-import type { Actor } from "../types/movie";
+import type { Actor } from "../types";
 
 function useActors() {
     const [actors, setActors] = useState<Actor[]>([]);

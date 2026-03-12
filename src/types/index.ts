@@ -43,7 +43,7 @@ export interface Actor{
     known_for: KnownFor[]
 }
 
-export interface MovieDetails {
+export interface MovieDetailsType {
     adult: boolean;
     backdrop_path: string;
     belongs_to_collection: any; // Adjust type as needed
@@ -133,11 +133,11 @@ interface SpokenLanguage {
     name: string;
 }
 
-export interface TvDetails {
+export interface TvDetailsType {
     adult: boolean;
     backdrop_path: string;
     created_by: CreatedBy[];
-    episode_run_time: [];
+    episode_run_time: number[];
     first_air_date: string;
     genres: Genre[];
     homepage: string;

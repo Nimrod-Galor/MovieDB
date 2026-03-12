@@ -1,6 +1,6 @@
 import useMedia from "./useMedia";
 import type { MediaApi } from "./useMedia";
-import type { Title } from "../types/movie";
+import type { Title } from "../types";
 import {
   getGenreTV,
   searchTVShows,

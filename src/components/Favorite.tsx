@@ -1,6 +1,6 @@
 import { useFavoritesContext } from "../contexts/FavoritesContext"
 
-import type { Title } from "../types/movie";
+import type { Title } from "../types";
 
 interface FavoriteProps {
     movie: Title;

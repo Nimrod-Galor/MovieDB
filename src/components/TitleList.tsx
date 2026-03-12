@@ -3,7 +3,7 @@ import MovieCard from "./MovieCard";
 
 import "../styles/MovieGrid.css"
 
-import type { Title } from "../types/movie";
+import type { Title } from "../types";
 
 interface TitleListProps {
     titles?: Title[];

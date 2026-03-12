@@ -2,7 +2,7 @@
 import { Link } from "react-router-dom";
 import "../styles/ActorCard.css"
 
-import type { Actor } from "../types/movie";
+import type { Actor } from "../types/";
 
 interface ActorCardProps {
     actor: Actor;

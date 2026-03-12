@@ -1,13 +1,19 @@
 import { Link } from "react-router-dom";
+import { useFavoritesContext } from "../contexts/FavoritesContext";
 import Favorite from "./Favorite";
-import type { MovieDetails as DetailsType, Title } from "../types/movie";
+import type { MovieDetailsType } from "../types";
 
 interface DetailsProps {
-    details: DetailsType;
-    convertDetailsToTitle: (details: DetailsType) => Title;
+    details: MovieDetailsType;
 }
 
-function MovieDetails({ details, convertDetailsToTitle }: DetailsProps) {
+function MovieDetails({ details }: DetailsProps) {
+  const favoritesContext = useFavoritesContext();
+    if (!favoritesContext) {
+      return <div className="error-message">Favorites context not available</div>
+    }
+    const { convertDetailsToTitle } = favoritesContext;
+
   return (
     
         <div className="movie-details wrapper">

@@ -1,39 +1,39 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
-import { useFavoritesContext } from "../contexts/FavoritesContext";
+
 import { useDetailsContext } from "../contexts/DetailsContext";
 
-
-import type { MovieDetails as DetailsType } from "../types/movie";
-
-import "../styles/MovieDetails.css"
 import MovieDetails from "../components/MovieDetails";
 
+import type { MovieDetailsType } from "../types";
 
-function DetailsPage() {
-    const favoritesContext = useFavoritesContext();
-    if (!favoritesContext) {
-      return <div className="error-message">Favorites context not available</div>
-    }
-    const { convertDetailsToTitle } = favoritesContext;
+import "../styles/MovieDetails.css"
+
+function MovieDetailsPage() {
+    
 
     const detailsContext = useDetailsContext();
     if (!detailsContext) {
         return <div className="error-message">Details context not available</div>
     }
-    const { detailsType, fetchDetails } = detailsContext;
+    const { fetchDetails } = detailsContext;
 
 
     const [loading, setLoading] = useState(true);
-    const [details, setDetails] = useState({} as DetailsType);
+    const [details, setDetails] = useState({} as MovieDetailsType);
     const { id } = useParams();
 
 
     useEffect(() => {
+        
         const getDetails = async () => {
             try{
                 setLoading(true);
-                const response = await fetchDetails(id!, detailsType);
+                // const res = await fetchDetails(id!, "movie");
+                // setDetails(res);
+                // setLoading(false);
+
+                const response = await fetchDetails(id!, "movie");
                 if (response && response.ok) {
                     const data = await response.json();
                     setDetails(data);
@@ -49,17 +49,17 @@ function DetailsPage() {
         getDetails();
     }, [])
 
+    if(loading) {
+        return <p>Loading...</p>
+    }
+
+    
 
   return (
-    <>
-      {loading ? ( <p>Loading...</p>
-        ) : (
-      <MovieDetails details={details} convertDetailsToTitle={convertDetailsToTitle} />
-        )}
-    </>
-
-
+    
+        <MovieDetails details={details} />
+      
   )
 }
 
-export default DetailsPage
+export default MovieDetailsPage

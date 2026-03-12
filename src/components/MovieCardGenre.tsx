@@ -1,4 +1,4 @@
-import type { Title } from "../types/movie";
+import type { Title } from "../types";
 
 interface MovieCardGenreProps {
     movie: Title;

@@ -2,7 +2,7 @@ import Favorite from './Favorite.tsx'
 import MovieCardGenre from "./MovieCardGenre.tsx";
 import "../styles/MovieCard.css"
 
-import type { Title } from "../types/movie";
+import type { Title } from "../types/index.ts";
 import { Link } from 'react-router';
 import { useDetailsContext } from '../contexts/DetailsContext.tsx';
 

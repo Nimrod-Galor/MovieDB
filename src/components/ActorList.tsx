@@ -4,7 +4,7 @@ import ActorCard from "./ActorCard";
 
 import "../styles/MovieGrid.css"
 
-import type { Actor } from "../types/movie";
+import type { Actor } from "../types";
 
 interface ActorListProps {
     actors?: Actor[];
