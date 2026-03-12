@@ -21,7 +21,7 @@ function MovieDetails({ details }: DetailsProps) {
           <div className="backdrop">
             <img src={details.backdrop_path ? `https://image.tmdb.org/t/p/w780${details.backdrop_path}` : './no-image.svg'} alt={details.title} className="full-width-crop" />
           </div>
-          <div className="details-top">
+          <div className="details">
             <img
               className="details-poster_path"
               src={details.poster_path ? `https://image.tmdb.org/t/p/w500${details.poster_path}` : './no-image.svg'}

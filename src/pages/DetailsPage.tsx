@@ -3,37 +3,32 @@ import { useParams } from "react-router-dom";
 
 import { useDetailsContext } from "../contexts/DetailsContext";
 
+import TvDetails from "../components/TvDetails";
 import MovieDetails from "../components/MovieDetails";
 
-import type { MovieDetailsType } from "../types";
+import type { MovieDetailsType, TvDetailsType } from "../types";
 
-import "../styles/MovieDetails.css"
 
-function MovieDetailsPage() {
-    
+import "../styles/Details.css"
 
+
+function DetailsPage() {
     const detailsContext = useDetailsContext();
     if (!detailsContext) {
         return <div className="error-message">Details context not available</div>
     }
-    const { fetchDetails } = detailsContext;
-
+    const { detailsType, fetchDetails } = detailsContext;
 
     const [loading, setLoading] = useState(true);
-    const [details, setDetails] = useState({} as MovieDetailsType);
+    const [details, setDetails] = useState({} as TvDetailsType | MovieDetailsType);
     const { id } = useParams();
 
-
     useEffect(() => {
-        
         const getDetails = async () => {
             try{
                 setLoading(true);
-                // const res = await fetchDetails(id!, "movie");
-                // setDetails(res);
-                // setLoading(false);
 
-                const response = await fetchDetails(id!, "movie");
+                const response = await fetchDetails(id!, detailsType);
                 if (response && response.ok) {
                     const data = await response.json();
                     setDetails(data);
@@ -53,13 +48,18 @@ function MovieDetailsPage() {
         return <p>Loading...</p>
     }
 
-    
+    if(detailsType === "movie") {
+        // we know details conforms to MovieDetailsType in this branch
+        const movieDetails = details as MovieDetailsType;
+        return (
+            <MovieDetails details={movieDetails} />
+        )
+    }
 
-  return (
-    
-        <MovieDetails details={details} />
-      
-  )
+    const tvDetails = details as TvDetailsType;
+    return (
+        <TvDetails details={tvDetails} />
+    )
 }
 
-export default MovieDetailsPage
+export default DetailsPage

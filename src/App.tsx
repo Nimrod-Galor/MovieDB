@@ -11,8 +11,7 @@ import ActorsPage from "./pages/ActorsPage"
 import FavoritesPage from "./pages/FavoritesPage"
 
 import Footer from "./components/Footer"
-import MovieDetailsPage from "./pages/MovieDetailsPage";
-import TvDetailsPage from "./pages/TvDetailsPage";
+import DetailsPage from "./pages/DetailsPage";
 function App() {
 
   return (
@@ -25,8 +24,8 @@ function App() {
             <Route path="/tv-shows" element={<TvPage />} />
             <Route path="/actors" element={<ActorsPage />} />
             <Route path="/favorites" element={<FavoritesPage />} />
-            <Route path="/movie/:id" element={<MovieDetailsPage />} />
-            <Route path="/tv/:id" element={<TvDetailsPage />} />
+            <Route path="/movie/:id" element={<DetailsPage />} />
+            <Route path="/tv/:id" element={<DetailsPage />} />
           </Routes>
         </FavoritesProvider>
         </DetailsProvider>

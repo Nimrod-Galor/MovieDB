@@ -2,8 +2,6 @@ import { Link } from "react-router-dom";
 import type { TvDetailsType } from "../types";
 import Favorite from "./Favorite";
 
-import "../styles/TvDetails.css"
-
 interface DetailsProps {
     details: TvDetailsType;
 }
@@ -15,7 +13,7 @@ function TvDetails({ details }: DetailsProps) {
           <div className="backdrop">
             <img src={details.backdrop_path ? `https://image.tmdb.org/t/p/w780${details.backdrop_path}` : './no-image.svg'} alt={details.name} className="full-width-crop" />
           </div>
-          <div className="details-top">
+          <div className="details">
             <img
               className="details-poster_path"
               src={details.poster_path ? `https://image.tmdb.org/t/p/w500${details.poster_path}` : './no-image.svg'}

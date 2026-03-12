@@ -5,28 +5,6 @@
 }
 
 .backdrop{
-    /* display: grid;
-    
-    
-    & > * {
-        grid-area: 1 / 1;
-        }
-        
-        img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            }
-            
-            .details-title {
-                place-self: end start;
-                margin: 20px;
-                color: white;
-                mix-blend-mode: difference;
-                font-size: 4rem;
-                font-weight: bold;
-                text-align: start;
-                } */
     display: grid;
     width: 100%;
     height: 500px;
@@ -51,7 +29,7 @@
     margin-bottom: 10px;
 }
 
-.details-top{
+.details{
     display: flex;
     gap: 20px;
     align-items: flex-start;
@@ -85,6 +63,34 @@
             width: 75px;
             height: auto;
             object-fit: contain;
+        }
+    }
+}
+
+.tv-details{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+
+.seasons{
+    width: 50%;
+    .season{
+        display:flex;
+        gap:20px;
+        margin-top:20px;
+        .season-poster{
+            width:150px;
+            height:225px;
+            object-fit:cover;
+            border-radius:10px;
+        }
+
+        .seasons-title{
+            display:flex;
+            gap:10px;
+            align-items:center;
         }
     }
 }
