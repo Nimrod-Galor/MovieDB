@@ -1,14 +1,21 @@
 import { Link } from "react-router-dom";
 import type { TvDetailsType } from "../types";
 import Favorite from "./Favorite";
+import { useFavoritesContext } from "../contexts/FavoritesContext";
 
 interface DetailsProps {
     details: TvDetailsType;
 }
 
 function TvDetails({ details }: DetailsProps) {
+  const favoritesContext = useFavoritesContext();
+      if (!favoritesContext) {
+        return <div className="error-message">Favorites context not available</div>
+      }
+      const { tvDetailsToFavorites } = favoritesContext;
+      
   return (
-    <div className="tv-details wrapper">
+    <div className="details-wrapper wrapper">
           <h2 className="details-title">{details.name}</h2>
           <div className="backdrop">
             <img src={details.backdrop_path ? `https://image.tmdb.org/t/p/w780${details.backdrop_path}` : './no-image.svg'} alt={details.name} className="full-width-crop" />
@@ -35,13 +42,7 @@ function TvDetails({ details }: DetailsProps) {
               
             </div>
             
-            <Favorite movie={({id: 1,
-            title: 'title',
-            overview: 'overview',
-            release_date: '2024-01-01',
-            poster_path: 'details.poster_path',
-            genre_ids: [0],
-            vote_average: 1})} />
+            <Favorite movie={tvDetailsToFavorites(details)} />
             
             
           </div>

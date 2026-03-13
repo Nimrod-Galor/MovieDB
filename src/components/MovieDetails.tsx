@@ -12,11 +12,11 @@ function MovieDetails({ details }: DetailsProps) {
     if (!favoritesContext) {
       return <div className="error-message">Favorites context not available</div>
     }
-    const { convertDetailsToTitle } = favoritesContext;
+    const { movieDetailsToFavorites } = favoritesContext;
 
   return (
     
-        <div className="movie-details wrapper">
+        <div className="details-wrapper wrapper">
           <h2 className="details-title">{details.title}</h2>
           <div className="backdrop">
             <img src={details.backdrop_path ? `https://image.tmdb.org/t/p/w780${details.backdrop_path}` : './no-image.svg'} alt={details.title} className="full-width-crop" />
@@ -40,7 +40,7 @@ function MovieDetails({ details }: DetailsProps) {
               )}
             </div>
             
-            <Favorite movie={(convertDetailsToTitle(details))} />
+            <Favorite movie={(movieDetailsToFavorites(details))} />
             
             
           </div>

@@ -9,7 +9,7 @@ function Navbar() {
 
         <ul className="nav-links">
             <li><NavLink to="/">Movies</NavLink></li>
-            <li><NavLink to="/tv-shows">TV Shows</NavLink></li>
+            <li><NavLink to="/tv">TV Shows</NavLink></li>
             <li><NavLink to="/actors">Actors</NavLink></li>
             <li><NavLink to="/favorites">Favorites</NavLink></li>
         </ul>

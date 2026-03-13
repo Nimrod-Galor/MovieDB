@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
+import { useLocation, useParams } from "react-router-dom";
 
-import { useDetailsContext } from "../contexts/DetailsContext";
+// import { useDetailsContext } from "../contexts/DetailsContext";
+import useDetails from "../hooks/useDetails.ts";
 
 import TvDetails from "../components/TvDetails";
 import MovieDetails from "../components/MovieDetails";
@@ -11,13 +12,12 @@ import type { MovieDetailsType, TvDetailsType } from "../types";
 
 import "../styles/Details.css"
 
+interface DetailsPageProps {
+    dataType: "movie" | "tv";
+}
 
-function DetailsPage() {
-    const detailsContext = useDetailsContext();
-    if (!detailsContext) {
-        return <div className="error-message">Details context not available</div>
-    }
-    const { detailsType, fetchDetails } = detailsContext;
+function DetailsPage({dataType}: DetailsPageProps) {
+    const { fetchDetails } = useDetails();
 
     const [loading, setLoading] = useState(true);
     const [details, setDetails] = useState({} as TvDetailsType | MovieDetailsType);
@@ -28,7 +28,7 @@ function DetailsPage() {
             try{
                 setLoading(true);
 
-                const response = await fetchDetails(id!, detailsType);
+                const response = await fetchDetails(id!, dataType);
                 if (response && response.ok) {
                     const data = await response.json();
                     setDetails(data);
@@ -48,7 +48,7 @@ function DetailsPage() {
         return <p>Loading...</p>
     }
 
-    if(detailsType === "movie") {
+    if(dataType === "movie") {
         // we know details conforms to MovieDetailsType in this branch
         const movieDetails = details as MovieDetailsType;
         return (

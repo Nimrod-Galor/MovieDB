@@ -1,11 +1,13 @@
 export interface Title{
     id: number;
-    title: string;
+    title?: string;
+    name?: string;
     poster_path: string;
     release_date: string;
     genre_ids: number[];
     overview: string;
     vote_average: number;
+    dataType?: "movie" | "tv";
 }
 
 export interface Genre{
@@ -70,6 +72,7 @@ export interface MovieDetailsType {
     video: boolean;
     vote_average: number;
     vote_count: number;
+    dataType: "movie";
 }
 
 interface CreatedBy{
@@ -166,4 +169,5 @@ export interface TvDetailsType {
     type: string;
     vote_average: number;
     vote_count: number;
+    dataType: "tv";
 }

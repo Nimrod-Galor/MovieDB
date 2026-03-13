@@ -4,7 +4,6 @@ import "../styles/MovieCard.css"
 
 import type { Title } from "../types/index.ts";
 import { Link } from 'react-router';
-import { useDetailsContext } from '../contexts/DetailsContext.tsx';
 
 interface MovieCardProps {
     title: Title;
@@ -12,24 +11,21 @@ interface MovieCardProps {
 }
 
 function MovieCard({title, genres}: MovieCardProps) {
-    const context = useDetailsContext();
-        if (!context) {
-          return <div className="error-message">Details context not available</div>
-        }
-    const { detailsType } = context;
 
-    return <Link to={`/${detailsType}/${title.id}`}>
+    const titleName = title.dataType === "movie" ? title.title : title.name;
+
+    return <Link to={`/${title.dataType}/${title.id}`}>
     <div className="movie-card">
         <div className="movie-poster">
             <img 
                 src={title.poster_path ? `https://image.tmdb.org/t/p/w500${title.poster_path}` : './no-image.svg'} 
-                alt={title.title}
+                alt={titleName}
             />
             <Favorite movie={title} />
         </div>
         <div className="movie-info">
             <div className="top-line">
-                <h3>{title.title}</h3>
+                <h3>{titleName}</h3>
                 <div className="vote-average">
                     {parseFloat(title.vote_average.toFixed(1) ?? 'N/A')}
                     <span>☆</span>

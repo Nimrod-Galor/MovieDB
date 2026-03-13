@@ -1,7 +1,6 @@
 import { Routes, Route } from "react-router-dom";
 
 import { FavoritesProvider } from "./contexts/FavoritesContext";
-import { DetailsProvider } from "./contexts/DetailsContext";
 
 import Navbar from "./components/Navbar"
 
@@ -17,18 +16,18 @@ function App() {
   return (
     <>
       <Navbar />
-        <DetailsProvider>
+        
         <FavoritesProvider>
           <Routes>
             <Route path="/" element={<MoviesPage />} />
-            <Route path="/tv-shows" element={<TvPage />} />
+            <Route path="/tv" element={<TvPage />} />
             <Route path="/actors" element={<ActorsPage />} />
             <Route path="/favorites" element={<FavoritesPage />} />
-            <Route path="/movie/:id" element={<DetailsPage />} />
-            <Route path="/tv/:id" element={<DetailsPage />} />
+            <Route path="/movie/:id" element={<DetailsPage dataType="movie" />} />
+            <Route path="/tv/:id" element={<DetailsPage dataType="tv" />} />
           </Routes>
         </FavoritesProvider>
-        </DetailsProvider>
+        
       <Footer />
     </>
   )
