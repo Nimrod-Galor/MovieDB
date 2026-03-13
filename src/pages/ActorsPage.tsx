@@ -1,15 +1,17 @@
 import useActors from "../hooks/useActors";
 
+import TitleSearch from "../components/TitleSearch";
 import ActorList from "../components/ActorList";
 
 export default function ActorsPage() {
-    const { error, loading, actors, loadMore, hasMore} = useActors();
+    const { error, loading, titles, loadMore, hasMore, setSelectedList} = useActors();
   return (
     <div className="wrapper">
         {error && <div className="error-message">{error.message}</div>}
   
+        <TitleSearch loading={loading} setSelectedList={setSelectedList} />
   
-        <ActorList autoLoad={true} actors={actors} loadMore={loadMore} hasMore={hasMore} loading={loading} />
+        <ActorList autoLoad={true} actors={titles} loadMore={loadMore} hasMore={hasMore} loading={loading} />
         
       </div>
   )

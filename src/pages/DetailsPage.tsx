@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
-import { useLocation, useParams } from "react-router-dom";
+import { useParams } from "react-router-dom";
 
-// import { useDetailsContext } from "../contexts/DetailsContext";
 import useDetails from "../hooks/useDetails.ts";
 
 import TvDetails from "../components/TvDetails";
