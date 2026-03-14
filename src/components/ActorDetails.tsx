@@ -1,10 +1,7 @@
 import CombinedCredits from '../components/CombinedCredits'
+import Details from '../components/Details'
 
 import type { ActorDetailsType } from '../types'
-
-interface DetailsProps{
-    details: ActorDetailsType
-}
 
 const gender = [
     'Not set / not specified',
@@ -13,17 +10,15 @@ const gender = [
     'Non-binary'
 ]
 
+interface DetailsProps{
+    details: ActorDetailsType;
+}
+
 function ActorDetails({details} : DetailsProps) {
+    
   return (
     <div className="details-wrapper wrapper">
-        <h2 className="details-title">{details.name}</h2>
-          
-        <div className="details">
-            <img
-              className="details-poster_path"
-              src={details.profile_path ? `https://image.tmdb.org/t/p/w500${details.profile_path}` : './no-image.svg'}
-              alt={details.name}
-            />
+        <Details details={details}>
             <div className="details-info">
                 <p className="details-overview">{details.biography}</p>
                 <p><strong>Known For:</strong> {details.known_for_department}</p>
@@ -34,9 +29,11 @@ function ActorDetails({details} : DetailsProps) {
                 <p><strong>Gender:</strong> {gender[details.gender]}</p>
                 {details.homepage && <p><strong>Homepage:</strong> {details.homepage}</p>}
             </div>
-        </div>
+        </Details>
+    
         <CombinedCredits cc={details.combined_credits} />
     </div>
+    
   )
 }
 

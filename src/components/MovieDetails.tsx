@@ -1,5 +1,7 @@
 import { Link } from "react-router-dom";
 import { useFavoritesContext } from "../contexts/FavoritesContext";
+
+import Details from '../components/Details'
 import Favorite from "./Favorite";
 import type { MovieDetailsType } from "../types";
 
@@ -15,18 +17,9 @@ function MovieDetails({ details }: DetailsProps) {
     const { movieDetailsToFavorites } = favoritesContext;
 
   return (
-    
+    <>
         <div className="details-wrapper wrapper">
-          <h2 className="details-title">{details.title}</h2>
-          <div className="backdrop">
-            <img src={details.backdrop_path ? `https://image.tmdb.org/t/p/w780${details.backdrop_path}` : './no-image.svg'} alt={details.title} className="full-width-crop" />
-          </div>
-          <div className="details">
-            <img
-              className="details-poster_path"
-              src={details.poster_path ? `https://image.tmdb.org/t/p/w500${details.poster_path}` : './no-image.svg'}
-              alt={details.title}
-            />
+          <Details details={details}>
             <div className="details-info">
               <p className="details-overview">{details.overview}</p>
               <p><strong>Release Date:</strong> {details.release_date}</p>
@@ -42,8 +35,8 @@ function MovieDetails({ details }: DetailsProps) {
             
             <Favorite movie={(movieDetailsToFavorites(details))} />
             
-            
-          </div>
+          </Details>  
+          
 
           <div className="companies">
                 {details.production_companies.map(company => (
@@ -52,10 +45,10 @@ function MovieDetails({ details }: DetailsProps) {
                     <span>{company.name}</span>
                   </div>
                 ))}
-              </div>
+          </div>
               
         </div>
-      
+      </>
   )
 }
 

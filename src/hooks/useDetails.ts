@@ -5,10 +5,10 @@ export default function useDetails(){
 
     // Fetch Details using the type and ID from the URL
     const fetchDetails = async (id: string, detailsType: string) => {
-        let append_to_response = ''
+        let append_to_response = '&append_to_response=images'
         switch(detailsType){
             case "person":
-                append_to_response = '&append_to_response=combined_credits,images'
+                append_to_response += ',combined_credits'
         }
         
         try{

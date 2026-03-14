@@ -74,6 +74,11 @@ export interface MovieDetailsType {
     vote_average: number;
     vote_count: number;
     dataType: "movie";
+    images: {
+        backdrops: Image[],
+        logos: Image[],
+        posters: Image[]
+    }
 }
 
 interface CreatedBy{
@@ -171,7 +176,23 @@ export interface TvDetailsType {
     vote_average: number;
     vote_count: number;
     dataType: "tv";
+    images: {
+        backdrops: Image[],
+        logos: Image[],
+        posters: Image[]
+    }
 }
+
+interface Image{
+        aspect_ratio: number;
+        height: number;
+        iso_3166_1: number;
+        iso_639_1: number;
+        file_path: string;
+        vote_average: number;
+        vote_count: number;
+        width: number;
+    }
 
 export interface ActorDetailsType{
   adult: boolean;
@@ -189,6 +210,7 @@ export interface ActorDetailsType{
   popularity: number;
   profile_path: string;
   combined_credits: CombinedCreditsType;
+  images: {profiles: Image[]};
 }
 
 

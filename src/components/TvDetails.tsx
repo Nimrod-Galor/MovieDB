@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import type { TvDetailsType } from "../types";
+import Details from '../components/Details'
 import Favorite from "./Favorite";
 import { useFavoritesContext } from "../contexts/FavoritesContext";
 
@@ -16,16 +17,7 @@ function TvDetails({ details }: DetailsProps) {
       
   return (
     <div className="details-wrapper wrapper">
-          <h2 className="details-title">{details.name}</h2>
-          <div className="backdrop">
-            <img src={details.backdrop_path ? `https://image.tmdb.org/t/p/w780${details.backdrop_path}` : './no-image.svg'} alt={details.name} className="full-width-crop" />
-          </div>
-          <div className="details">
-            <img
-              className="details-poster_path"
-              src={details.poster_path ? `https://image.tmdb.org/t/p/w500${details.poster_path}` : './no-image.svg'}
-              alt={details.name}
-            />
+          <Details details={details}>
             <div className="details-info">
               <p className="details-overview">{details.overview}</p>
               <p><strong>Genres:</strong> {details.genres.map(g => g.name).join(", ")}</p>
@@ -44,8 +36,8 @@ function TvDetails({ details }: DetailsProps) {
             
             <Favorite movie={tvDetailsToFavorites(details)} />
             
-            
-          </div>
+          </Details>
+          
 
           <div className="seasons">
                 {details.seasons?.map(season => (
@@ -62,7 +54,7 @@ function TvDetails({ details }: DetailsProps) {
                     </div>
                   </div>
                 ))}
-              </div>
+          </div>
 
           <div className="companies">
                 {details.production_companies.map(company => (
@@ -71,7 +63,7 @@ function TvDetails({ details }: DetailsProps) {
                     <span>{company.name}</span>
                   </div>
                 ))}
-              </div>
+          </div>
               
         </div>
   )
