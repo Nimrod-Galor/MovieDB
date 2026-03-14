@@ -5,21 +5,22 @@ import useDetails from "../hooks/useDetails.ts";
 
 import TvDetails from "../components/TvDetails";
 import MovieDetails from "../components/MovieDetails";
+import ActorDetails from "../components/ActorDetails"
 
-import type { MovieDetailsType, TvDetailsType } from "../types";
+import type { MovieDetailsType, TvDetailsType, ActorDetailsType } from "../types";
 
 
 import "../styles/Details.css"
 
 interface DetailsPageProps {
-    dataType: "movie" | "tv";
+    dataType: "movie" | "tv" | "person";
 }
 
 function DetailsPage({dataType}: DetailsPageProps) {
     const { fetchDetails } = useDetails();
 
     const [loading, setLoading] = useState(true);
-    const [details, setDetails] = useState({} as TvDetailsType | MovieDetailsType);
+    const [details, setDetails] = useState({} as TvDetailsType | MovieDetailsType | ActorDetailsType);
     const { id } = useParams();
 
     useEffect(() => {
@@ -55,10 +56,18 @@ function DetailsPage({dataType}: DetailsPageProps) {
         )
     }
 
-    const tvDetails = details as TvDetailsType;
+    if(dataType == "tv"){
+        const tvDetails = details as TvDetailsType;
+        return (
+            <TvDetails details={tvDetails} />
+        )
+    }
+    
+    const actorDetails = details as ActorDetailsType;
     return (
-        <TvDetails details={tvDetails} />
+        <ActorDetails details={actorDetails} />
     )
+
 }
 
 export default DetailsPage

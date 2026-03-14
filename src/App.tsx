@@ -25,6 +25,7 @@ function App() {
             <Route path="/favorites" element={<FavoritesPage />} />
             <Route path="/movie/:id" element={<DetailsPage dataType="movie" />} />
             <Route path="/tv/:id" element={<DetailsPage dataType="tv" />} />
+            <Route path="/person/:id" element={<DetailsPage dataType="person" />} />
           </Routes>
         </FavoritesProvider>
         

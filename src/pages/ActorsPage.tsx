@@ -11,7 +11,7 @@ export default function ActorsPage() {
   
         <TitleSearch loading={loading} setSelectedList={setSelectedList} />
   
-        <ActorList autoLoad={true} actors={titles} loadMore={loadMore} hasMore={hasMore} loading={loading} />
+        <ActorList autoLoad={true} actors={titles?.map(title => ({...title, dataType: "person"}))} loadMore={loadMore} hasMore={hasMore} loading={loading} />
         
       </div>
   )
