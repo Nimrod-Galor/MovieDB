@@ -1,3 +1,5 @@
+import CombinedCredits from '../components/CombinedCredits'
+
 import type { ActorDetailsType } from '../types'
 
 interface DetailsProps{
@@ -14,9 +16,9 @@ const gender = [
 function ActorDetails({details} : DetailsProps) {
   return (
     <div className="details-wrapper wrapper">
-          <h2 className="details-title">{details.name}</h2>
+        <h2 className="details-title">{details.name}</h2>
           
-          <div className="details">
+        <div className="details">
             <img
               className="details-poster_path"
               src={details.profile_path ? `https://image.tmdb.org/t/p/w500${details.profile_path}` : './no-image.svg'}
@@ -33,6 +35,7 @@ function ActorDetails({details} : DetailsProps) {
                 {details.homepage && <p><strong>Homepage:</strong> {details.homepage}</p>}
             </div>
         </div>
+        <CombinedCredits cc={details.combined_credits} />
     </div>
   )
 }
