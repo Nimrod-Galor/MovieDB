@@ -10,15 +10,9 @@ export default function useDetails(){
             case "person":
                 append_to_response += ',combined_credits'
         }
-        
-        try{
-            const data = await fetch(`https://api.themoviedb.org/3/${detailsType}/${id}?api_key=${import.meta.env.VITE_TMDB_API_KEY}${append_to_response}`);
-            return data;
-        } catch (error) {
-            console.error("Error fetching title details:", error);
-        }
 
-        return undefined;
+        const data = await fetch(`https://api.themoviedb.org/3/${detailsType}/${id}?api_key=${import.meta.env.VITE_TMDB_API_KEY}${append_to_response}`);
+        return data;
     }
 
     return {

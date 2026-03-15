@@ -19,19 +19,19 @@ function App() {
   return (
     <ErrorBoundary FallbackComponent={ErrorFallback}>
       <Navbar />
-        
-        <FavoritesProvider>
-          <Routes>
-            <Route path="/" element={<MoviesPage />} />
-            <Route path="/tv" element={<TvPage />} />
-            <Route path="/actors" element={<ActorsPage />} />
-            <Route path="/favorites" element={<FavoritesPage />} />
-            <Route path="/movie/:id" element={<DetailsPage dataType="movie" />} />
-            <Route path="/tv/:id" element={<DetailsPage dataType="tv" />} />
-            <Route path="/person/:id" element={<DetailsPage dataType="person" />} />
-          </Routes>
-        </FavoritesProvider>
-        
+
+      <FavoritesProvider>
+        <Routes>
+          <Route path="/" element={<MoviesPage />} />
+          <Route path="/tv" element={<TvPage />} />
+          <Route path="/actors" element={<ActorsPage />} />
+          <Route path="/favorites" element={<FavoritesPage />} />
+          <Route path="/movie/:id" element={<DetailsPage dataType="movie" />} />
+          <Route path="/tv/:id" element={<DetailsPage dataType="tv" />} />
+          <Route path="/person/:id" element={<DetailsPage dataType="person" />} />
+        </Routes>
+      </FavoritesProvider>
+
       <Footer />
     </ErrorBoundary>
   )

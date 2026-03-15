@@ -1,9 +1,11 @@
 import { useEffect, useRef } from "react";
 import MovieCard from "./MovieCard";
 
-import "../styles/MovieGrid.css"
+import LoadingSpinner from "./LoadingSpinner";
 
 import type { Title } from "../types";
+
+import "../styles/MovieGrid.css"
 
 interface TitleListProps {
     titles?: Title[];
@@ -38,7 +40,7 @@ export default function TitleList({titles, autoLoad = false, loadMore, hasMore, 
                 <MovieCard title={title} genres={genres} key={title.id} />
             ))}
 
-            {loading && <div className="loading">Loading...</div>}
+            {loading && <LoadingSpinner />}
             
             <div ref={sentinelRef} style={{ height: 1 }} />
         </div>

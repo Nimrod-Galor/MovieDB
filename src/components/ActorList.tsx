@@ -1,10 +1,11 @@
 import { useEffect, useRef } from "react";
 
 import ActorCard from "./ActorCard";
-
-import "../styles/MovieGrid.css"
+import LoadingSpinner from "./LoadingSpinner";
 
 import type { Actor } from "../types";
+
+import "../styles/MovieGrid.css"
 
 interface ActorListProps {
     actors?: Actor[];
@@ -38,7 +39,7 @@ export default function ActorList({actors, autoLoad = false, loadMore, hasMore, 
                 <ActorCard actor={actor} key={actor.id} />
             ))}
 
-            {loading && <div className="loading">Loading...</div>}
+            {loading && <LoadingSpinner />}
             
             <div ref={sentinelRef} style={{ height: 1 }} />
         </div>

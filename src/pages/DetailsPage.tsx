@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
+import { useErrorBoundary } from "react-error-boundary";
 
 import useDetails from "../hooks/useDetails.ts";
 
@@ -17,6 +18,7 @@ interface DetailsPageProps {
 }
 
 function DetailsPage({dataType}: DetailsPageProps) {
+    const { showBoundary } = useErrorBoundary()
     const { fetchDetails } = useDetails();
 
     const [loading, setLoading] = useState(true);
@@ -34,9 +36,11 @@ function DetailsPage({dataType}: DetailsPageProps) {
                     setDetails(data);
                 } else {
                     console.error("Failed to fetch details");
+                    showBoundary("Failed to fetch details.")
                 }
             } catch (error) {
                 console.error("Error fetching details:", error);
+                showBoundary(error)
             } finally {
                 setLoading(false);
             }
