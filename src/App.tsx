@@ -2,6 +2,7 @@ import { Routes, Route } from "react-router-dom";
 
 import { FavoritesProvider } from "./contexts/FavoritesContext";
 
+import { ErrorBoundary } from 'react-error-boundary'
 import Navbar from "./components/Navbar"
 
 import MoviesPage from "./pages/MoviesPage"
@@ -11,10 +12,12 @@ import FavoritesPage from "./pages/FavoritesPage"
 
 import Footer from "./components/Footer"
 import DetailsPage from "./pages/DetailsPage";
+import ErrorFallback from "./components/ErrorFallback";
+
 function App() {
 
   return (
-    <>
+    <ErrorBoundary FallbackComponent={ErrorFallback}>
       <Navbar />
         
         <FavoritesProvider>
@@ -30,7 +33,7 @@ function App() {
         </FavoritesProvider>
         
       <Footer />
-    </>
+    </ErrorBoundary>
   )
 }
 
