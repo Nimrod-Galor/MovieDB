@@ -1,8 +1,9 @@
 import useMovies from "../hooks/useMovies"
 import PageContent from "../components/PageContent";
 
+import type { JSX } from "react";
 
-export default function MoviesPage() {
+export default function MoviesPage(): JSX.Element {
   const { error, loading, titles, loadMore, hasMore, selectedList, setSelectedList, genres, selectedGenres, setSelectedGenres } = useMovies();
 
   return (

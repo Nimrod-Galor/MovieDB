@@ -3,7 +3,9 @@ import useActors from "../hooks/useActors";
 import TitleSearch from "../components/TitleSearch";
 import ActorList from "../components/ActorList";
 
-export default function ActorsPage() {
+import type { JSX } from "react";
+
+export default function ActorsPage(): JSX.Element {
     const { error, loading, titles, loadMore, hasMore, setSelectedList} = useActors();
   return (
     <div className="wrapper">

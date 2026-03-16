@@ -1,7 +1,7 @@
-import { useState } from "react";
+// import { useState } from "react";
 
 export default function useDetails(){
-    const [detailsType, setDetailsType] = useState<"movie" | "tv" | "person">("movie")
+    // const [detailsType, setDetailsType] = useState<"movie" | "tv" | "person">("movie")
 
     // Fetch Details using the type and ID from the URL
     const fetchDetails = async (id: string, detailsType: string) => {
@@ -16,8 +16,8 @@ export default function useDetails(){
     }
 
     return {
-        detailsType,
-        setDetailsType,
+        // detailsType,
+        // setDetailsType,
         fetchDetails
     }
 }

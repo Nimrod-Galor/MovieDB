@@ -1,9 +1,9 @@
 import useTv from "../hooks/useTv"
 import PageContent from "../components/PageContent";
 
+import type { JSX } from "react";
 
-
-export default function TvPage() {
+export default function TvPage(): JSX.Element {
   const { error, loading, titles, loadMore, hasMore, selectedList, setSelectedList, genres, selectedGenres, setSelectedGenres } = useTv();
 
   return (

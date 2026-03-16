@@ -2,7 +2,9 @@ import "../styles/Favorites.css";
 import { useFavoritesContext } from "../contexts/FavoritesContext";
 import TitleList from "../components/TitleList";
 
-function FavoritesPage() {
+import type { JSX } from "react";
+
+function FavoritesPage(): JSX.Element {
   const context = useFavoritesContext();
   if (!context) {
     return <div className="error-message">Favorites context not available</div>
