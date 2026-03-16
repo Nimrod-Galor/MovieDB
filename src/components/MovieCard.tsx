@@ -18,7 +18,7 @@ function MovieCard({title, genres}: MovieCardProps) {
     <div className="movie-card">
         <div className="movie-poster">
             <img 
-                src={title.poster_path ? `https://image.tmdb.org/t/p/w500${title.poster_path}` : './no-image.svg'} 
+                src={title.poster_path ? `https://image.tmdb.org/t/p/w500${title.poster_path}` : '/no-image.svg'} 
                 alt={titleName}
             />
             <Favorite movie={title} />

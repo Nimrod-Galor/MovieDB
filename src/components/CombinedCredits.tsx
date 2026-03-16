@@ -27,10 +27,11 @@ interface CastProps{
 
 function Cast({credit} : CastProps){
     return(
+        <div className="credit-wrapper">
         <div className="credit">
-            <div className="movie-poster">
+            <div className="movie-mini-poster">
                 <img 
-                    src={credit.poster_path ? `https://image.tmdb.org/t/p/w500${credit.poster_path}` : './no-image.svg'} 
+                    src={credit.poster_path ? `https://image.tmdb.org/t/p/w500${credit.poster_path}` : '/no-image.svg'} 
                     alt={credit.title}
                 />
             </div>
@@ -41,8 +42,9 @@ function Cast({credit} : CastProps){
                 <p><strong>Character:</strong> {credit.character}</p>
                 <p><strong>Releas Date:</strong> {credit.release_date}</p>
                 <p><strong>Popularity:</strong> {parseFloat(credit.popularity.toFixed(1))}</p>
-                <p>{credit.overview}</p>
             </div>
+        </div>
+        <p>{credit.overview}</p>
         </div>
     )
 }
@@ -53,10 +55,11 @@ interface CrewProps{
 
 function Crew({credit} : CrewProps){
     return(
+        <div className="credit-wrapper">
         <div className="credit">
-            <div className="movie-poster">
+            <div className="movie-mini-poster">
                 <img 
-                    src={credit.poster_path ? `https://image.tmdb.org/t/p/w500${credit.poster_path}` : './no-image.svg'} 
+                    src={credit.poster_path ? `https://image.tmdb.org/t/p/w500${credit.poster_path}` : '/no-image.svg'} 
                     alt={credit.title}
                 />
             </div>
@@ -68,8 +71,9 @@ function Crew({credit} : CrewProps){
                 <p><strong>Job:</strong> {credit.job}</p>
                 <p><strong>Releas Date:</strong> {credit.release_date}</p>
                 <p><strong>Popularity:</strong> {parseFloat(credit.popularity.toFixed(1))}</p>
-                <p>{credit.overview}</p>
             </div>
+        </div>
+        <p>{credit.overview}</p>
         </div>
     )
 }

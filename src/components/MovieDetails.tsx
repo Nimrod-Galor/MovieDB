@@ -1,8 +1,5 @@
-import { Link } from "react-router-dom";
-import { useFavoritesContext } from "../contexts/FavoritesContext";
 
 import Details from '../components/Details'
-import Favorite from "./Favorite";
 import type { MovieDetailsType } from "../types";
 
 interface DetailsProps {
@@ -10,45 +7,15 @@ interface DetailsProps {
 }
 
 function MovieDetails({ details }: DetailsProps) {
-  const favoritesContext = useFavoritesContext();
-    if (!favoritesContext) {
-      return <div className="error-message">Favorites context not available</div>
-    }
-    const { movieDetailsToFavorites } = favoritesContext;
-
-  return (
-    <>
-        <div className="details-wrapper wrapper">
-          <Details details={details}>
-            <div className="details-info">
-              <p className="details-overview">{details.overview}</p>
-              <p><strong>Release Date:</strong> {details.release_date}</p>
-              <p><strong>Rating:</strong> {parseFloat(details.vote_average.toFixed(1) ?? 'N/A')} ☆</p>
-              <p><strong>Genres:</strong> {details.genres.map(g => g.name).join(", ")}</p>
-              <p><strong>Runtime:</strong> {details.runtime} minutes</p>
-              <p><strong>Budget:</strong> ${details.budget?.toLocaleString()}</p>
-              <p><strong>Revenue:</strong> ${details.revenue?.toLocaleString()}</p>
-              {details.homepage && (
-                <p><strong>Homepage:</strong> <Link to={details.homepage} target="_blank" rel="noopener noreferrer">Visit Website</Link></p>
-              )}
-            </div>
-            
-            <Favorite movie={(movieDetailsToFavorites(details))} />
-            
-          </Details>  
-          
-
-          <div className="companies">
-                {details.production_companies.map(company => (
-                  <div key={company.id} className="company">
-                    {company.logo_path && <img src={`https://image.tmdb.org/t/p/w200${company.logo_path}`} alt={company.name} className="company-logo" /> }
-                    <span>{company.name}</span>
-                  </div>
-                ))}
-          </div>
-              
-        </div>
-      </>
+    return (
+    <Details details={details}>
+      <Details.title />
+      <div className="innerWrapper">
+        <Details.imageGallery />
+        <Details.movieInfo />
+        <Details.companies />
+      </div>
+    </Details>  
   )
 }
 

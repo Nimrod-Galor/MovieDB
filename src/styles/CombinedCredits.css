@@ -1,27 +1,29 @@
 .combined-credits-wrapper{
     max-width:800px;
 
-    .cast{
-        .credit{
-            display: flex;
-            gap:20px;
-
-            .movie-poster{
-                img{
-                    width: 150px;
-                    height: 225px;
-                    object-fit: cover;
-                    border-radius: 10px;
+    .credit-wrapper{
+        border: 1px solid #ededed;
+        border-left: 10px solid #3590b9;
+        margin: 20px 0;
+        padding: 15px;
+        
+            .credit{
+                display: flex;
+                gap:20px;
+    
+                .movie-mini-poster{
+                    img{
+                        width: 150px;
+                        height: 225px;
+                        object-fit: cover;
+                        border-radius: 10px;
+                    }
+                }
+    
+                .info{
+                    max-width:800px;
                 }
             }
-
-            .info{
-                max-width:800px;
-            }
-        }
-    }
-
-    .creaw{
-
+        
     }
 }

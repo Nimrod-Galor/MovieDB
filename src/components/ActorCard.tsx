@@ -13,7 +13,7 @@ function ActorCard({ actor }: ActorCardProps) {
         <div className="movie-card">
             <div className="movie-poster">
                 <img 
-                    src={actor.profile_path ? `https://image.tmdb.org/t/p/w500${actor.profile_path}` : './no-image.svg'} 
+                    src={actor.profile_path ? `https://image.tmdb.org/t/p/w500${actor.profile_path}` : '/no-image.svg'} 
                     alt={actor.name}
                 />
             </div>
