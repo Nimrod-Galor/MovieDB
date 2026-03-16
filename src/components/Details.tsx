@@ -10,43 +10,32 @@ import type { MovieDetailsType, ActorDetailsType, TvDetailsType } from '../types
 
 import "react-image-gallery/styles/image-gallery.css";
 
-interface DetailsProps extends React.PropsWithChildren{
-    details: ActorDetailsType | MovieDetailsType | TvDetailsType;
+
+type DetailsUnion =
+| ActorDetailsType
+| MovieDetailsType
+| TvDetailsType
+
+
+type DetailsContextType<T> = {
+    details: T
 }
 
-type DetailsContext = {
-    details: ActorDetailsType | MovieDetailsType | TvDetailsType;
-}
+const DetailsContext = createContext<DetailsContextType<any> | undefined>(undefined)
 
-const DetailsContext = createContext<DetailsContext | undefined>(undefined)
-
-function useDetailsContext(){
+function useDetailsContext<T>(){
     const context = useContext(DetailsContext)
     if(!context){
         throw new Error('useDetailsContext must be used within a Details Component')
     }
-    return context
+    return context as DetailsContextType<T>
 }
 
-type DetailsUnion =
-    | ActorDetailsType
-    | MovieDetailsType
-    | TvDetailsType
-
-function isActor(details: DetailsUnion): details is ActorDetailsType {
-    return "biography" in details
+interface DetailsProps<T> extends React.PropsWithChildren{
+    details: T
 }
 
-function isMovie(details: DetailsUnion): details is MovieDetailsType {
-    return "runtime" in details
-}
-
-function isTv(details: DetailsUnion): details is TvDetailsType {
-    return "number_of_seasons" in details
-}
-
-function Details({ details, children }: DetailsProps) {
-    
+function Details<T extends DetailsUnion>({ details, children }: DetailsProps<T>) {
     return (
         <DetailsContext.Provider value={{details}}>
             <div className="details-wrapper wrapper">
@@ -57,12 +46,12 @@ function Details({ details, children }: DetailsProps) {
 }
 
 Details.title = function DetailsTitle(){
-    const { details } = useDetailsContext()
+    const { details } = useDetailsContext<DetailsUnion>()
     return <h2 className="details-title">{'name' in details ? details.name : details.title}</h2>
 }
 
 Details.imageGallery = function DetailsImageGallery(){
-    const { details } = useDetailsContext()
+    const { details } = useDetailsContext<DetailsUnion>()
     const galleryRef = useRef<ImageGalleryRef>(null);
 
     const tmpImages = 'profiles' in details.images ? details.images.profiles : [...details.images.posters, ...details.images.backdrops]
@@ -81,9 +70,7 @@ Details.imageGallery = function DetailsImageGallery(){
 }
 
 Details.actorInfo = function DetailsActorInfo(){
-    const { details } = useDetailsContext()
-
-    if(!isActor(details)) return null
+    const { details } = useDetailsContext<ActorDetailsType>()
 
     const gender = [
         'Not set / not specified',
@@ -108,9 +95,7 @@ Details.actorInfo = function DetailsActorInfo(){
 }
 
 Details.movieInfo = function DetailsMovieInfo(){
-    const { details } = useDetailsContext()
-
-    if(!isMovie(details)) return null
+    const { details } = useDetailsContext<MovieDetailsType>()
 
     const favoritesContext = useFavoritesContext();
     if (!favoritesContext) {
@@ -138,9 +123,7 @@ Details.movieInfo = function DetailsMovieInfo(){
 }
 
 Details.companies = function(){
-    const { details } = useDetailsContext()
-
-    if(!isTv(details) && !isMovie(details)) return null
+    const { details } = useDetailsContext<MovieDetailsType | TvDetailsType>()
 
     return(
         <div className="companies">
@@ -155,9 +138,7 @@ Details.companies = function(){
 }
 
 Details.tvInfo = function DetailsTvInfo(){
-    const { details } = useDetailsContext()
-
-    if(!isTv(details)) return null
+    const { details } = useDetailsContext<TvDetailsType>()
 
     const favoritesContext = useFavoritesContext();
       if (!favoritesContext) {
@@ -188,10 +169,8 @@ Details.tvInfo = function DetailsTvInfo(){
 }
 
 Details.seasons = function DetailsSeasons(){
-    const { details } = useDetailsContext()
+    const { details } = useDetailsContext<TvDetailsType>()
 
-    if(!isTv(details)) return null
-    
     return(
         <div className="seasons">
             {details.seasons?.map(season => (
