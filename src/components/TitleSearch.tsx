@@ -9,24 +9,24 @@ interface TitleSearchProps {
 
 export default function TitleSearch({ loading, setSelectedList }: TitleSearchProps) {
 
-    const [searchQuery, setSearchQuery] = useState("");
-  
-    const handleSearch = async (e: React.SubmitEvent<HTMLFormElement>) => {
-        e.preventDefault();
+  const [searchQuery, setSearchQuery] = useState("");
+
+  const handleSearch = async (e: React.SubmitEvent<HTMLFormElement>) => {
+      e.preventDefault();
         if(loading){
             return
         }
 
-        setSelectedList(searchQuery)
-    };
+      setSelectedList(searchQuery)
+  };
 
-    const resetSearch = () => {
-        if(!searchQuery.trim()){
-            return
-        }
-        setSearchQuery('')
-        setSelectedList('popular')
-    }
+  const resetSearch = () => {
+      if(!searchQuery.trim()){
+          return
+      }
+      setSearchQuery('')
+      setSelectedList('popular')
+  }
 
 
 

@@ -1,4 +1,16 @@
 import {useState, useEffect, useCallback, useRef} from 'react';
+import { useLoaderData } from "react-router-dom";
+
+
+interface LoaderGenre {
+    id: number;
+    name: string;
+}
+
+interface MediaLoaderData<T> {
+    titlesData: T[];
+    genresData: LoaderGenre[] | null;
+}
 
 export interface MediaApi<T> {
     getGenre: () => Promise<{ id: number; name: string }[]>;
@@ -9,22 +21,27 @@ export interface MediaApi<T> {
     byGenre: (page: number, genreIds: string) => Promise<T[]>;
 }
 
-export default function useMedia<T>(api: MediaApi<T>) {
-    const [genres, setGenres] = useState<Record<number, string>>({});
-    const [titles, setTitles] = useState<T[]>([]);
+export default function useMedia<T extends { id: number }>(api: MediaApi<T>) {
+    const { titlesData, genresData } = useLoaderData() as MediaLoaderData<T>;
+    let genresDataFormated: Record<number, string> = {};
+    if(genresData){
+        genresDataFormated = Object.fromEntries(
+            genresData.map(({ id, name }) => [id, name])
+        );
+    }
+
+    const [genres] = useState<Record<number, string>>(genresDataFormated);
+    const [titles, setTitles] = useState<T[]>(titlesData);
     const [error, setError] = useState<Error | null>(null);
-    const [loading, setLoading] = useState(true);
+    const [loading, setLoading] = useState(false);
     // use a ref to keep track of the current page number; this avoids the
     // unused-state warning and doesn't trigger re-renders when the page changes.
     const pageRef = useRef(1);
     const [hasMore, setHasMore] = useState(true);
     const [selectedList, setSelectedList] = useState('popular');
     const [selectedGenres, setSelectedGenres] = useState<number[]>([]);
+    const didUseInitialLoaderData = useRef(false);
 
-    const loadGenre = async () => {
-        const g = await api.getGenre();
-        setGenres(Object.fromEntries(g.map(({ id, name }) => [id, name])));
-    };
 
     const loadSelected = useCallback(
         async (pageNum = 1) => {
@@ -50,45 +67,50 @@ export default function useMedia<T>(api: MediaApi<T>) {
                     if (pageNum === 1) {
                         return newItems;
                     }
-                    const existingIds = new Set(prev.map((m: any) => (m as any).id));
-                    const unique = newItems.filter((m: any) => !existingIds.has((m as any).id));
+                    const existingIds = new Set(prev.map((item) => item.id));
+                    const unique = newItems.filter((item) => !existingIds.has(item.id));
                     return [...prev, ...unique];
                 });
                 setHasMore(newItems.length > 0);
+                return true;
             } catch (err) {
                 const message = err instanceof Error ? err.message : String(err);
                 setError(new Error(`Failed to load items. ${message}`));
+                setHasMore(false);
+                return false;
             } finally {
                 setLoading(false);
             }
         },
-        [selectedList, selectedGenres]
+        [api, selectedList, selectedGenres]
     );
 
     const loadMore = useCallback(() => {
-        pageRef.current += 1;
-        loadSelected(pageRef.current);
-    }, [loadSelected]);
+        if (loading || !hasMore) {
+            return;
+        }
 
-    useEffect(() => {
-        loadGenre();
-    }, []);
+        const nextPage = pageRef.current + 1;
+        void loadSelected(nextPage).then((loaded) => {
+            if (loaded) {
+                pageRef.current = nextPage;
+            }
+        });
+    }, [hasMore, loadSelected, loading]);
 
-    // whenever the list key changes we reset paging and titles. clearing
-    // selectedGenres only when we actually have some avoids dispatching a new
-    // array on every render (which previously triggered a render loop).
     useEffect(() => {
         if (selectedList !== 'genre' && selectedGenres.length > 0) {
             setSelectedGenres([]);
         }
 
         pageRef.current = 1;
+        if (!didUseInitialLoaderData.current && selectedList === 'popular') {
+            didUseInitialLoaderData.current = true;
+            setHasMore(titlesData?.length > 0);
+            return;
+        }
         setTitles([]);
         loadSelected(1);
-        // loadSelected is stable except when selectedList/genres change, but
-        // we don't want this effect to re-run for those state updates – we
-        // intentionally only track `selectedList` here.
-        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [selectedList]);
 
     useEffect(() => {

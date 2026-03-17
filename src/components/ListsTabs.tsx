@@ -1,5 +1,3 @@
-
-
 import '../styles/ListsTabs.css'
 
 interface ListsTabsProps {
@@ -10,20 +8,20 @@ interface ListsTabsProps {
 
 function ListsTabs({tabs, selectedList, setSelectedList}: ListsTabsProps) {
 
-  return (
-    <div className="lists-tabs">
-        {Object.entries(tabs).map(([key, label]) => (
-            <button
-                key={key}
-                type="button"
-                className={`tab ${selectedList === key ? 'active' : ''}`}
-                onClick={() => setSelectedList(key)}
-            >
-                {label}
-            </button>
-        ))}
-    </div>
-  )
+    return (
+        <div className="lists-tabs">
+            {Object.entries(tabs).map(([key, label]) => (
+                <button
+                    key={key}
+                    type="button"
+                    className={`tab ${selectedList === key ? 'active' : ''}`}
+                    onClick={() => setSelectedList(key)}
+                >
+                    {label}
+                </button>
+            ))}
+        </div>
+    )
 }
 
 export default ListsTabs

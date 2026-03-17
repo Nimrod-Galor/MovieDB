@@ -7,6 +7,11 @@ import DetailsPage from '../pages/DetailsPage'
 import Layout from '../pages/Layout'
 import ErrorPage from '../pages/ErrorPage'
 
+
+import { moviesLoader } from "../loaders/movieLoader";
+import { tvLoader } from '../loaders/tvLoader'
+import { actorLoader } from '../loaders/actorLoader'
+
 import { movieDetailsLoader } from '../loaders/movieDetailsLoader';
 import { tvDetailsLoader } from '../loaders/tvDeatailsLoader';
 import { actoreDetailsLoader } from '../loaders/actoreDetailsLoader';
@@ -22,14 +27,17 @@ export const routes: RouteObject[] = [
             {
                 index: true,
                 element: <MoviesPage />,
+                loader: moviesLoader
             },
             {
                 path: "/tv",
                 element: <TvPage />,
+                loader: tvLoader
             },
             {
                 path: '/actors',
-                element: <ActorsPage />
+                element: <ActorsPage />,
+                loader: actorLoader
             },
             {
                 path: '/favorites',

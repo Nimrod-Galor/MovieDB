@@ -256,7 +256,8 @@ export interface CrewType{
     media_type: string;
 }
 
-export interface CombinedCreditsType{
+export interface CombinedCreditsType {
     cast: CastType[];
     crew: CrewType[]
 }
+

@@ -3,7 +3,7 @@ import ListsTabs from "../components/ListsTabs";
 import TitleList from "../components/TitleList";
 import TitleSearch from "../components/TitleSearch";
 import type { Title } from "../types";
-import LoadingSpinner from "./LoadingSpinner";
+
 
 interface PageContentProps {
     titles?: Title[];
@@ -23,7 +23,7 @@ export default function PageContent({
     tabs, 
     loadMore, 
     hasMore, 
-    loading, 
+    loading,
     selectedList, 
     setSelectedList, 
     genres, 

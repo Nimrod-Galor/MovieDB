@@ -1,4 +1,6 @@
 import { useEffect, useRef } from "react";
+
+
 import MovieCard from "./MovieCard";
 
 import LoadingSpinner from "./LoadingSpinner";
@@ -41,7 +43,7 @@ export default function TitleList({titles, autoLoad = false, loadMore, hasMore, 
             ))}
 
             {loading && <LoadingSpinner />}
-            
+
             <div ref={sentinelRef} style={{ height: 1 }} />
         </div>
     )
