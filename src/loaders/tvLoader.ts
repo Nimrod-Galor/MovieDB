@@ -34,6 +34,6 @@ export async function tvLoader() {
 
     return {
         titlesData: titlesData.results,
-        genresData
+        genresData: genresData.genres
     };
 }

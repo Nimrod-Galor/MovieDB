@@ -7,7 +7,7 @@ export default function TvPage(): JSX.Element {
   const { error, loading, titles, loadMore, hasMore, selectedList, setSelectedList, genres, selectedGenres, setSelectedGenres } = useTv();
 
   return (
-    <div className="wrapper">
+    <>
       {error && <div className="error-message">{error.message}</div>}
 
       <PageContent 
@@ -22,6 +22,6 @@ export default function TvPage(): JSX.Element {
         loadMore={loadMore} 
         hasMore={hasMore}
         />
-    </div>
+    </>
   )
 }

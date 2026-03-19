@@ -38,9 +38,9 @@ interface DetailsProps<T> extends React.PropsWithChildren{
 function Details<T extends DetailsUnion>({ details, children }: DetailsProps<T>) {
     return (
         <DetailsContext.Provider value={{details}}>
-            <div className="details-wrapper wrapper">
+            <>
                 {children}
-            </div>
+            </>
         </DetailsContext.Provider>
     )
 }

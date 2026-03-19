@@ -1,5 +1,6 @@
 import { Outlet } from "react-router-dom";
 import Navbar from "../components/Navbar";
+import Footer from "../components/Footer";
 
 import type { JSX } from "react";
 
@@ -7,9 +8,10 @@ function Layout(): JSX.Element{
   return (
     <>
       <Navbar />
-      <main>
+      <main className="wrapper">
         <Outlet />
       </main>
+      <Footer />
     </>
   );
 }

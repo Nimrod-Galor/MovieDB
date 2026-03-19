@@ -1,8 +1,11 @@
 .genre-filter{
     display: flex;
-    gap: 10px;
-    margin-bottom: 20px;
-    justify-content: space-around;
+    gap: 5px;
+    margin: 1px 2px 0 2px;
+    justify-content: space-evenly;
+    flex-wrap: wrap;
+    background-color: #fff;
+    padding: 10px 0;
 
     .genre-filter-item{
         padding: 5px 20px;

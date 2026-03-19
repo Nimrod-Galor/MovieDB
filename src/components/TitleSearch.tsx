@@ -31,17 +31,19 @@ export default function TitleSearch({ loading, setSelectedList }: TitleSearchPro
 
 
   return (
-    <form onSubmit={handleSearch} className="search-form">
-      <input type="text"
-        id="movie-search-input"
-        name="movie-search-input"
-        placeholder="Search for movies..."
-        className="search-input"
-        value={searchQuery}
-        onChange={(e) => setSearchQuery(e.target.value)}
-      />
-      <button type="button" className="search-reset-btn" onClick={resetSearch} disabled={loading || !searchQuery.trim()}>X</button>
-      <button type="submit" className="search-button" disabled={loading || !searchQuery.trim()}> Search </button>
-    </form>
+    <div className="search-wrapper">
+      <form onSubmit={handleSearch} className="search-form">
+        <input type="text"
+          id="movie-search-input"
+          name="movie-search-input"
+          placeholder="Search for movies..."
+          className="search-input"
+          value={searchQuery}
+          onChange={(e) => setSearchQuery(e.target.value)}
+        />
+        <button type="button" className="search-reset-btn" onClick={resetSearch} disabled={loading || !searchQuery.trim()}>X</button>
+        <button type="submit" className="search-button" disabled={loading || !searchQuery.trim()}> Search </button>
+      </form>
+    </div>
   )
 }

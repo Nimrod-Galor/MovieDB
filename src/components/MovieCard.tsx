@@ -31,7 +31,7 @@ function MovieCard({title, genres}: MovieCardProps) {
                     <span>☆</span>
                 </div>
             </div>
-            <p>{title.release_date?.split("-")[0]}</p>
+            <div className="release-date">{title.release_date?.split("-")[0]}</div>
             <MovieCardGenre movie={title} genres={genres} />
             <div className="overview">
                 {title.overview}

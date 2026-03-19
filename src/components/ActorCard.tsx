@@ -1,6 +1,6 @@
 
 import { Link } from "react-router-dom";
-import "../styles/ActorCard.css"
+
 
 import type { Actor } from "../types/";
 
@@ -24,15 +24,16 @@ function ActorCard({ actor }: ActorCardProps) {
                     </Link>
                     <div className="vote-average">
                         {parseFloat(actor.popularity.toFixed(1) ?? 'N/A')}
+                        <span>☆</span>
                     </div>
                 </div>
-                <div>{actor.known_for_department}</div>
+                <div className="department">{actor.known_for_department}</div>
                 <div className="overview">
                     {actor.known_for.map((movie) => (
                         <div key={movie.id}>
                             <Link to={`/movie/${movie.id}`}>
-                                {movie.title}
-                            </Link>
+                                {movie.title ? movie.title : movie.name}
+                            </Link> ({movie.media_type})
                         </div>
                     ))}
                 </div>
