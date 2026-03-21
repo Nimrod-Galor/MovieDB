@@ -1,4 +1,6 @@
 main.wrapper{
+    background-color: #fff;
+    
     h2.details-title{
         font-size: 2em;
         margin:1px 2px 0 2px;

@@ -12,6 +12,18 @@ a{
   text-decoration: none;
 }
 
+@media(min-width: 800px){
+  main.wrapper{
+    margin: 0 2px;
+    .innerWrapper{
+      justify-self: center;
+      .image-gallery {
+        margin: auto;
+      }
+    }
+  }
+}
+
 /* :root {
   font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
   line-height: 1.5;
