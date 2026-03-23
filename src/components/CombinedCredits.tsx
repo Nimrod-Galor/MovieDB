@@ -1,6 +1,7 @@
 import type { CombinedCreditsType, CastType, CrewType } from '../types'
 
 import '../styles/CombinedCredits.css'
+import Accordion from './Accordion';
 
 interface CombinedCreditsProps{
     cc: CombinedCreditsType
@@ -9,14 +10,8 @@ interface CombinedCreditsProps{
 function CombinedCredits({cc} : CombinedCreditsProps) {
   return (
     <div className="combined-credits-wrapper">
-        <div className="cast">
-            <h3>Cast</h3>
-            {cc.cast.map(credit => <Cast credit={credit} key={credit.id} />)}
-        </div>
-        <div className="crew">
-            <h3>Crew</h3>
-            {cc.crew.map(credit => <Crew credit={credit} key={credit.id} />)}
-        </div>
+        {cc.cast.length > 0 && <Accordion title='Cast' body={cc.cast.map(credit => <Cast credit={credit} key={credit.id} />)} />}
+        {cc.crew.length > 0 && <Accordion title='Crew' body={cc.crew.map(credit => <Crew credit={credit} key={credit.id} />)} />}
     </div>
   )
 }
@@ -28,22 +23,22 @@ interface CastProps{
 function Cast({credit} : CastProps){
     return(
         <div className="credit-wrapper">
-        <div className="credit">
-            <div className="movie-mini-poster">
-                <img 
-                    src={credit.poster_path ? `https://image.tmdb.org/t/p/w500${credit.poster_path}` : '/no-image.svg'} 
-                    alt={credit.title}
-                />
-            </div>
+            <div className="credit">
+                <div className="movie-mini-poster">
+                    <img 
+                        src={credit.poster_path ? `https://image.tmdb.org/t/p/w500${credit.poster_path}` : '/no-image.svg'} 
+                        alt={credit.title}
+                    />
+                </div>
 
-            <div className="info">
-                <h4>{credit.title}</h4>
-                <p><strong>Medis Type:</strong> {credit.media_type}</p>
-                <p><strong>Character:</strong> {credit.character}</p>
-                <p><strong>Releas Date:</strong> {credit.release_date}</p>
-                <p><strong>Popularity:</strong> {parseFloat(credit.popularity.toFixed(1))}</p>
+                <div className="info">
+                    <h4>{credit.title}</h4>
+                    <p><strong>Medis Type:</strong> {credit.media_type}</p>
+                    <p><strong>Character:</strong> {credit.character}</p>
+                    <p><strong>Releas Date:</strong> {credit.release_date}</p>
+                    <p><strong>Popularity:</strong> {parseFloat(credit.popularity.toFixed(1))}</p>
+                </div>
             </div>
-        </div>
         <p>{credit.overview}</p>
         </div>
     )

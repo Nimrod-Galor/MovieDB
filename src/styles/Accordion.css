@@ -1,0 +1,14 @@
+details{
+    border: 1px solid #ededed;
+    padding: 5px;
+    border-radius: 5px;
+    margin-bottom: 10px;
+
+    summary{
+        cursor: pointer;
+        h3{
+            display: inline;
+            margin-left: 10px;
+        }
+    }
+}
