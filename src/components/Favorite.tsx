@@ -7,11 +7,7 @@ interface FavoriteProps {
 }
 
 function Favorite({movie}: FavoriteProps) {
-    const context = useFavoritesContext()
-    if (!context) {
-        return null
-    }
-    const {isFavorite, addToFavorites, removeFromFavorites} = context
+    const {isFavorite, addToFavorites, removeFromFavorites} = useFavoritesContext()
     const favorite = isFavorite(movie.id)
 
     function onFavoriteClick(e: React.MouseEvent<HTMLButtonElement>) {

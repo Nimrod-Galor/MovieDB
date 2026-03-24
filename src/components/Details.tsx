@@ -3,6 +3,7 @@ import ImageGallery from "react-image-gallery";
 import { Link } from 'react-router-dom'
 import Favorite from "./Favorite";
 import { useFavoritesContext } from "../contexts/FavoritesContext";
+import { tmdbImage } from "../services/tmdb-client";
 
 import type { GalleryItem, ImageGalleryRef } from "react-image-gallery";
 
@@ -56,17 +57,12 @@ Details.imageGallery = function DetailsImageGallery(){
 
     const tmpImages = 'profiles' in details.images ? details.images.profiles : [...details.images.posters, ...details.images.backdrops]
 
-    const images: GalleryItem[] = tmpImages.map(image => (
-        {
-            original: `https://image.tmdb.org/t/p/w500${image.file_path}`,
-            thumbnail: `https://image.tmdb.org/t/p/w500${image.file_path}`
-        }))
+    const images: GalleryItem[] = tmpImages.map(image => ({
+        original: tmdbImage(image.file_path),
+        thumbnail: tmdbImage(image.file_path)
+    }))
 
-    return <ImageGallery
-                ref={galleryRef}
-                items={images}
-                // onSlide={(index) => console.log("Slid to", index)}
-            />
+    return <ImageGallery ref={galleryRef} items={images} />
 }
 
 Details.actorInfo = function DetailsActorInfo(){
@@ -84,7 +80,7 @@ Details.actorInfo = function DetailsActorInfo(){
                 {details.biography}
                 </p>
             <p><strong>Known For:</strong> {details.known_for_department}</p>
-            <p><strong>Known As:</strong> {details.also_known_as.map(name => name).join(', ')}</p>
+            <p><strong>Known As:</strong> {details.also_known_as.join(', ')}</p>
             <p><strong>Birthday:</strong> {details.birthday}</p>
             {details.deathday && <p><strong>Deathday:</strong> {details.deathday}</p>}
             <p><strong>Place Of Birth:</strong> {details.place_of_birth}</p>
@@ -96,12 +92,7 @@ Details.actorInfo = function DetailsActorInfo(){
 
 Details.movieInfo = function DetailsMovieInfo(){
     const { details } = useDetailsContext<MovieDetailsType>()
-
-    const favoritesContext = useFavoritesContext();
-    if (!favoritesContext) {
-      return <div className="error-message">Favorites context not available</div>
-    }
-    const { movieDetailsToFavorites } = favoritesContext;
+    const { movieDetailsToFavorites } = useFavoritesContext();
 
     return(
         <div className="details-info">
@@ -110,7 +101,7 @@ Details.movieInfo = function DetailsMovieInfo(){
                 <Favorite movie={(movieDetailsToFavorites(details))} />
                 </div>
               <p><strong>Release Date:</strong> {details.release_date}</p>
-              <p><strong>Rating:</strong> {parseFloat(details.vote_average.toFixed(1) ?? 'N/A')} ☆</p>
+              <p><strong>Rating:</strong> {details.vote_average.toFixed(1)} ☆</p>
               <p><strong>Genres:</strong> {details.genres.map(g => g.name).join(", ")}</p>
               <p><strong>Runtime:</strong> {details.runtime} minutes</p>
               <p><strong>Budget:</strong> ${details.budget?.toLocaleString()}</p>
@@ -122,14 +113,14 @@ Details.movieInfo = function DetailsMovieInfo(){
     )
 }
 
-Details.companies = function(){
+Details.companies = function DetailsCompanies(){
     const { details } = useDetailsContext<MovieDetailsType | TvDetailsType>()
 
     return(
         <div className="companies">
             {details.production_companies.map(company => (
                 <div key={company.id} className="company">
-                {company.logo_path && <img src={`https://image.tmdb.org/t/p/w200${company.logo_path}`} alt={company.name} className="company-logo" /> }
+                {company.logo_path && <img src={tmdbImage(company.logo_path, "w200")} alt={company.name} className="company-logo" /> }
                 <span>{company.name}</span>
                 </div>
             ))}
@@ -139,12 +130,7 @@ Details.companies = function(){
 
 Details.tvInfo = function DetailsTvInfo(){
     const { details } = useDetailsContext<TvDetailsType>()
-
-    const favoritesContext = useFavoritesContext();
-      if (!favoritesContext) {
-        return <div className="error-message">Favorites context not available</div>
-      }
-      const { tvDetailsToFavorites } = favoritesContext;
+    const { tvDetailsToFavorites } = useFavoritesContext();
 
     return(
         <div className="details-info">
@@ -157,13 +143,11 @@ Details.tvInfo = function DetailsTvInfo(){
             <p><strong>Number of Seasons:</strong> {details.number_of_seasons}</p>
             <p><strong>Number of Episodes:</strong> {details.number_of_episodes}</p>
             <p><strong>First Air Date:</strong> {details.first_air_date}</p>
-            <p><strong>Rating:</strong> {parseFloat(details.vote_average.toFixed(1) ?? 'N/A')} ☆</p>
-            
+            <p><strong>Rating:</strong> {details.vote_average.toFixed(1)} ☆</p>
             <p><strong>Networks:</strong> {details.networks?.map(network => network.name).join(", ")}</p>
             {details.homepage && (
             <p><strong>Homepage:</strong> <Link to={details.homepage} target="_blank" rel="noopener noreferrer">Visit Website</Link></p>
             )}
-            
         </div>
     )
 }
@@ -175,7 +159,7 @@ Details.seasons = function DetailsSeasons(){
         <div className="seasons">
             {details.seasons?.map(season => (
                 <div key={season.id} className="season">
-                <img src={season.poster_path ? `https://image.tmdb.org/t/p/w500${season.poster_path}` : '/no-image.svg'} alt={`Season ${season.season_number}`} className="season-poster" />
+                <img src={tmdbImage(season.poster_path)} alt={`Season ${season.season_number}`} className="season-poster" />
                 <div className="season-body">
                     <div className="seasons-title">
                     <h3>Season {season.season_number}</h3>

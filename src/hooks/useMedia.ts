@@ -23,14 +23,9 @@ export interface MediaApi<T> {
 
 export default function useMedia<T extends { id: number }>(api: MediaApi<T>) {
     const { titlesData, genresData } = useLoaderData() as MediaLoaderData<T>;
-    let genresDataFormated: Record<number, string> = {};
-    if(genresData){
-        genresDataFormated = Object.fromEntries(
-            genresData.map(({ id, name }) => [id, name])
-        );
-    }
-
-    const [genres] = useState<Record<number, string>>(genresDataFormated);
+    const genres: Record<number, string> = genresData
+        ? Object.fromEntries(genresData.map(({ id, name }) => [id, name]))
+        : {};
     const [titles, setTitles] = useState<T[]>(titlesData);
     const [error, setError] = useState<Error | null>(null);
     const [loading, setLoading] = useState(false);

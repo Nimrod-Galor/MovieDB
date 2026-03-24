@@ -16,13 +16,14 @@ interface ActorListProps {
 }
 
 export default function ActorList({actors, autoLoad = false, loadMore, hasMore, loading}: ActorListProps) {
-    
     const sentinelRef = useRef(null);
+    const loadingRef = useRef(loading);
+    loadingRef.current = loading;
 
     useEffect(() => {
         const observer = new IntersectionObserver(
             (entries) => {
-                if (autoLoad && entries[0].isIntersecting && hasMore && !loading) {
+                if (autoLoad && entries[0].isIntersecting && hasMore && !loadingRef.current) {
                     loadMore();
                 }
             },
@@ -31,7 +32,7 @@ export default function ActorList({actors, autoLoad = false, loadMore, hasMore, 
 
         if (sentinelRef.current) observer.observe(sentinelRef.current);
         return () => observer.disconnect();
-    }, [autoLoad, hasMore, loading, loadMore]);
+    }, [autoLoad, hasMore, loadMore]);
 
     return (
         <div className="movies-grid">
@@ -40,7 +41,7 @@ export default function ActorList({actors, autoLoad = false, loadMore, hasMore, 
             ))}
 
             {loading && <LoadingSpinner />}
-            
+
             <div ref={sentinelRef} style={{ height: 1 }} />
         </div>
     )

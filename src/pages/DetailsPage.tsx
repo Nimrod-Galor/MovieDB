@@ -7,7 +7,6 @@ import ActorDetails from "../components/ActorDetails"
 import type { JSX } from "react";
 import type { MovieDetailsType, TvDetailsType, ActorDetailsType } from "../types";
 
-
 import "../styles/Details.css"
 
 interface DetailsPageProps {
@@ -15,26 +14,17 @@ interface DetailsPageProps {
 }
 
 function DetailsPage({dataType}: DetailsPageProps): JSX.Element {
-    if(dataType === "movie") {
-        // we know details conforms to MovieDetailsType in this branch
-        const movieDetails = useLoaderData() as MovieDetailsType;
-        return (
-            <MovieDetails details={movieDetails} />
-        )
+    const data = useLoaderData();
+
+    if (dataType === "movie") {
+        return <MovieDetails details={data as MovieDetailsType} />
     }
 
-    if(dataType == "tv"){
-        const tvDetails = useLoaderData() as TvDetailsType;
-        return (
-            <TvDetails details={tvDetails} />
-        )
+    if (dataType === "tv") {
+        return <TvDetails details={data as TvDetailsType} />
     }
-    
-    const actorDetails = useLoaderData() as ActorDetailsType;
-    return (
-        <ActorDetails details={actorDetails} />
-    )
 
+    return <ActorDetails details={data as ActorDetailsType} />
 }
 
 export default DetailsPage

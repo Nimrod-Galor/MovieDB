@@ -49,7 +49,7 @@ export interface Actor{
 export interface MovieDetailsType {
     adult: boolean;
     backdrop_path: string;
-    belongs_to_collection: any; // Adjust type as needed
+    belongs_to_collection: null | { id: number; name: string; poster_path: string; backdrop_path: string };
     budget: number;
     genres: Genre[];
     homepage: string;
@@ -61,12 +61,12 @@ export interface MovieDetailsType {
     overview: string;
     popularity: number;
     poster_path: string;
-    production_companies: any[]; // Adjust type as needed
-    production_countries: any[]; // Adjust type as needed
+    production_companies: Company[];
+    production_countries: Country[];
     release_date: string;
     revenue: number;
     runtime: number;
-    spoken_languages: any[]; // Adjust type as needed
+    spoken_languages: SpokenLanguage[];
     status: string;
     tagline: string;
     title: string;
@@ -91,7 +91,7 @@ interface CreatedBy{
 }
 
 interface Episode{
-    id: 6885313;
+    id: number;
     name: string;
     overview: string;
     vote_average: number;
@@ -186,8 +186,8 @@ export interface TvDetailsType {
 interface Image{
         aspect_ratio: number;
         height: number;
-        iso_3166_1: number;
-        iso_639_1: number;
+        iso_3166_1: string | null;
+        iso_639_1: string | null;
         file_path: string;
         vote_average: number;
         vote_count: number;
@@ -220,13 +220,15 @@ export interface CastType{
     genre_ids: number[];
     id: number;
     original_language: string;
-    original_title: string;
+    original_title?: string;
     overview: string;
     popularity: number;
     poster_path: string;
-    release_date: string;
-    title: string;
-    video: boolean;
+    release_date?: string;
+    first_air_date?: string;
+    title?: string;
+    name?: string;
+    video?: boolean;
     vote_average: number;
     vote_count: number;
     character: string;
@@ -241,13 +243,15 @@ export interface CrewType{
     genre_ids: number[];
     id: number;
     original_language: string;
-    original_title: string;
+    original_title?: string;
     overview: string;
     popularity: number;
     poster_path: string;
-    release_date: string;
-    title: string;
-    video: boolean;
+    release_date?: string;
+    first_air_date?: string;
+    title?: string;
+    name?: string;
+    video?: boolean;
     vote_average: number;
     vote_count: number;
     credit_id: string;

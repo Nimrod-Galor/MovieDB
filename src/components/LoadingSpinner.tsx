@@ -1,4 +1,5 @@
 import React from "react";
+import "../styles/LoadingSpinner.css";
 
 type SpinnerProps = {
   size?: number;
@@ -24,14 +25,6 @@ const LoadingSpinner: React.FC<SpinnerProps> = ({
     <div style={{display:'flex', gap:'20px', justifyContent: 'center', alignItems: 'center' }}>
       <div style={style} />
       <strong>Loading</strong>
-      <style>
-        {`
-          @keyframes spin {
-            from { transform: rotate(0deg); }
-            to { transform: rotate(360deg); }
-          }
-        `}
-      </style>
     </div>
   );
 };

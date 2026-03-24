@@ -8,7 +8,7 @@ interface AccordionProps{
 }
 function Accordion({title, body}: AccordionProps) {
   return (
-    <details name={title.replace(' ', '_')}>
+    <details name={title.replaceAll(' ', '_')}>
         <summary>
             <h3>
                 {title}

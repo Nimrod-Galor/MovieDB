@@ -5,18 +5,14 @@ import TitleList from "../components/TitleList";
 import type { JSX } from "react";
 
 function FavoritesPage(): JSX.Element {
-  const context = useFavoritesContext();
-  if (!context) {
-    return <div className="error-message">Favorites context not available</div>
-  }
-  const { favorites } = context;
+  const { favorites } = useFavoritesContext();
 
   if (favorites.length > 0) {
     return (
-      <div className="wrapper">
+      <>
         <h2 className="favorites-title">Your Favorites</h2>
-          <TitleList titles={favorites} autoLoad={false} loadMore={() => {}} genres={[]} />
-      </div>
+        <TitleList titles={favorites} autoLoad={false} loadMore={() => {}} genres={{}} />
+      </>
     );
   }
 

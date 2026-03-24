@@ -3,7 +3,8 @@ import MovieCardGenre from "./MovieCardGenre.tsx";
 import "../styles/MovieCard.css"
 
 import type { Title } from "../types/index.ts";
-import { Link } from 'react-router';
+import { Link } from 'react-router-dom';
+import { tmdbImage } from '../services/tmdb-client';
 
 interface MovieCardProps {
     title: Title;
@@ -17,8 +18,8 @@ function MovieCard({title, genres}: MovieCardProps) {
     return <Link to={`/${title.dataType}/${title.id}`}>
     <div className="movie-card">
         <div className="movie-poster">
-            <img 
-                src={title.poster_path ? `https://image.tmdb.org/t/p/w500${title.poster_path}` : '/no-image.svg'} 
+            <img
+                src={tmdbImage(title.poster_path)}
                 alt={titleName}
             />
             <Favorite movie={title} />
@@ -27,7 +28,7 @@ function MovieCard({title, genres}: MovieCardProps) {
             <div className="top-line">
                 <h3>{titleName}</h3>
                 <div className="vote-average">
-                    {parseFloat(title.vote_average.toFixed(1) ?? 'N/A')}
+                    {title.vote_average.toFixed(1)}
                     <span>☆</span>
                 </div>
             </div>

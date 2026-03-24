@@ -1,25 +1,4 @@
-const TMDB_API_KEY = import.meta.env.VITE_TMDB_API_KEY;
-const BASE_URL = "https://api.themoviedb.org/3";
-
-async function getJsonOrThrow(response: Response) {
-    const data = await response.json();
-
-    if (!response.ok) {
-        throw new Response(
-            JSON.stringify({
-                message: data.status_message || "Failed to load TV data."
-            }),
-            {
-                status: response.status,
-                headers: {
-                    "Content-Type": "application/json"
-                }
-            }
-        );
-    }
-
-    return data;
-}
+import { TMDB_API_KEY, BASE_URL, getJsonOrThrow } from "./loader-utils";
 
 export async function tvLoader() {
     const [tvRes, genresRes] = await Promise.all([
@@ -28,8 +7,8 @@ export async function tvLoader() {
     ]);
 
     const [titlesData, genresData] = await Promise.all([
-        getJsonOrThrow(tvRes),
-        getJsonOrThrow(genresRes)
+        getJsonOrThrow(tvRes, "Failed to load TV data."),
+        getJsonOrThrow(genresRes, "Failed to load TV data.")
     ]);
 
     return {
